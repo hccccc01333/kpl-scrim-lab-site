@@ -109,7 +109,7 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>更新日志</p>
-        <p class="hero-edition">最新 v3.5.7　2026-12-01</p>
+        <p class="hero-edition">最新 v3.5.8　2026-12-01</p>
       </div>
 
       <h1 class="page-title">每一版，<br>改了什么。</h1>
@@ -124,7 +124,19 @@
     </nav>
     <div class="doc cl-doc">
 <h2 class="cl-series" id="series-3.5">3.5</h2>
-<section class='cl-version' id='v3.5.7'><div class='cl-head'><h2>v3.5.7</h2><span class='cl-date'>2026-12-01</span><span class='cl-tag'>3.5.7：视觉系统重做与身份口径统一</span></div>
+<section class='cl-version' id='v3.5.8'><div class='cl-head'><h2>v3.5.8</h2><span class='cl-date'>2026-12-01</span><span class='cl-tag'>3.5.8：对手归属读写对齐与启动自愈</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>修复「匹配过了，战队分析页还是未命名」</strong>：同一局在库里有 <code>channel-&lt;id&gt;</code>（营地流水）和 <code>camp:&lt;seq&gt;</code>（逐局面板）两种 key，匹配页点哪一行就只写哪一行，而战队分析页以前只认 <code>channel-&lt;id&gt;</code>；现在两种都认，写在哪一条都能显示真实队名。</li>
+<li><strong>匹配保存补上队名文本</strong>：以前只落对手 ID、不落队名文本，导致所有「按文本分组」的页面（对手分析、系列赛洞察、周报）把已经匹配好的局算成「未命名对手」，看起来像从没匹配过。现在保存时按战队主数据一并写入队名。</li>
+<li><strong>同一局两条记录一起写</strong>：匹配保存同时更新 <code>channel-*</code> 与 <code>camp:&lt;seq&gt;</code>，不会再出现一条有归属、另一条空白，各页面读到的对手终于一致。</li>
+<li><strong>启动自动自愈历史遗留</strong>：每次启动自动补齐「有对手 ID 但没有队名」和「只写了一种 key」的历史行；只补空值、不覆盖已有值，可反复执行。</li>
+<li><strong>工作区快照缓存加命名口径版本位</strong>：升级后不再反序列化到带旧「待命名战队 #N」的落盘快照，改名/合并后页面立即刷新。</li>
+<li><strong>新增两个只读诊断工具</strong>：<code>scripts/diagnose_team_resolution.py</code> 逐局重放「面板 → 渠道 → 匹配 → 战队主数据」四步链路，指出断在哪一步；<code>scripts/audit_workspace_data.py</code> 做 13 类一致性巡查，覆盖占位战队、悬空 ID、文本未同步、双记录只写一条等历史脏数据。</li>
+<li><strong>数据安全</strong>：两个工具都以只读方式打开数据库（<code>mode=ro</code>），不会改动任何业务数据；自愈只填空值。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.7'><div class='cl-head'><h2>v3.5.7</h2><span class='cl-date'>2026-12-01</span></div>
 <h3>更新摘要</h3>
 <ul>
 <li><strong>全站视觉系统重做</strong>：统一白蓝红规范——白色与近白承载阅读内容，蓝色与红色成对标识对抗双方，正文回归石墨色；字号、间距、圆角、控件高度与阴影收敛为一套令牌，页头去掉底色、圆角与投影只留一条分隔线，并与正文左边缘对齐。</li>
