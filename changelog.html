@@ -109,7 +109,7 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>更新日志</p>
-        <p class="hero-edition">最新 v3.5.8　2026-12-01</p>
+        <p class="hero-edition">最新 v3.5.9　2026-12-02</p>
       </div>
 
       <h1 class="page-title">每一版，<br>改了什么。</h1>
@@ -124,7 +124,16 @@
     </nav>
     <div class="doc cl-doc">
 <h2 class="cl-series" id="series-3.5">3.5</h2>
-<section class='cl-version' id='v3.5.8'><div class='cl-head'><h2>v3.5.8</h2><span class='cl-date'>2026-12-01</span><span class='cl-tag'>3.5.8：对手归属读写对齐与启动自愈</span></div>
+<section class='cl-version' id='v3.5.9'><div class='cl-head'><h2>v3.5.9</h2><span class='cl-date'>2026-12-02</span><span class='cl-tag'>3.5.9：职业按分路统计、删局自动解散编组</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>英雄职业构成按本局分路计算</strong>：铠打野算「战野」、打对抗路算「战边」。以前一律用英雄的默认类型，导致一个打野选手的英雄池里出现一堆战边/坦边，看起来像打错了位置；现在优先取规则中心英雄标签里「该分路对应的类型」，没有映射时才回落默认类型。</li>
+<li><strong>营地分路缺失不再整局丢弃</strong>：以前营地没给 <code>position</code> 时，这一局的十人记录会被整体跳过 —— 表现是英雄池少了英雄（比如打过的英雄查不到）、出场局数比实际少。现在这一局保留并标成「未标注」，分路筛选里可单独查看，不再连人带局一起消失。</li>
+<li><strong>删除对局会自动解散被删空的编组</strong>：BO3/BO5 里最后一局被删掉后，0 局的编组框自动解散，不用再手动去删。只处理「本次删除把它删空了」的编组；本来就空的（刚建还没排局）不动，对局已被别处引用时也不删。采集页提示会说明解散了几个编组。</li>
+<li><strong>新增克制关系时提示重复</strong>：保存前先跟已有记录比对，攻方 → 受方完全相同就弹确认 —— 可以返回修改，或直接去编辑已有那条；编辑某条时不会跟自己比。以前重复条目会被静默加进去，同一条克制关系记两遍，分析时取哪条说不清。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.8'><div class='cl-head'><h2>v3.5.8</h2><span class='cl-date'>2026-12-01</span></div>
 <h3>更新摘要</h3>
 <ul>
 <li><strong>修复「匹配过了，战队分析页还是未命名」</strong>：同一局在库里有 <code>channel-&lt;id&gt;</code>（营地流水）和 <code>camp:&lt;seq&gt;</code>（逐局面板）两种 key，匹配页点哪一行就只写哪一行，而战队分析页以前只认 <code>channel-&lt;id&gt;</code>；现在两种都认，写在哪一条都能显示真实队名。</li>
