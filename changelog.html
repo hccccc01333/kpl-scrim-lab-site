@@ -109,7 +109,7 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>更新日志</p>
-        <p class="hero-edition">最新 v3.5.9　2026-12-02</p>
+        <p class="hero-edition">最新 v3.5.16　2026-12-06</p>
       </div>
 
       <h1 class="page-title">每一版，<br>改了什么。</h1>
@@ -124,7 +124,74 @@
     </nav>
     <div class="doc cl-doc">
 <h2 class="cl-series" id="series-3.5">3.5</h2>
-<section class='cl-version' id='v3.5.9'><div class='cl-head'><h2>v3.5.9</h2><span class='cl-date'>2026-12-02</span><span class='cl-tag'>3.5.9：职业按分路统计、删局自动解散编组</span></div>
+<section class='cl-version' id='v3.5.16'><div class='cl-head'><h2>v3.5.16</h2><span class='cl-date'>2026-12-06</span><span class='cl-tag'>3.5.16：上手引导与赞助入口</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>新增上手引导页</strong>：工作台最前面多了一页「上手引导」，四步讲清从采集到 BP 的流程，附三条使用原则与常见问题。第一次打开时默认落在这里，看过之后从根地址进来直接回总览，不再重复挡路。</li>
+<li><strong>赞助入口放到明处</strong>：赞助内容原本埋在「文档 → 关于作者」两层里没人翻得到。现在首屏就有入口——引导页顶部一条金色横幅、正下方一张带两张收款码的卡片，另加 README 一段。全部自愿，金额随意，不需要注册任何账号，不影响任何功能。</li>
+<li><strong>换线局标出来了</strong>：营地面板记的是这一局的实际站位，和选手卡的主位置不一致时标「换线」，悬停能看主位置。之前「对抗路 卢雅那」这种会让人以为系统配错人。</li>
+<li><strong>英雄关系环的克制关系回来了</strong>：<code>lane_matchups.json</code> 曾被一次抓取失败重写成空壳（1798 条变 0），「克制谁 / 被谁克制」全空只剩搭档。现在抓到 0 条时不覆盖旧文件，读不到时回落到内置份，并已恢复数据。</li>
+<li><strong>修三处版面挤压</strong>：跨场分析三段页签的图标和标题叠在一起（网格少一列）；「目标各在第几手被 Ban」的两行被 <code>text-box: trim-both</code> 压成一行；侧栏底部两项图标错位 25px。</li>
+<li><strong>「首页」改叫「总览」</strong>，和它实际承担的内容一致。</li>
+<li><strong>清掉 8 个文件的 UTF-8 BOM</strong> 并加测试闸门，避免打包校验再因此失败。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.15'><div class='cl-head'><h2>v3.5.15</h2><span class='cl-date'>2026-12-06</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>应对分析里能分清元流之子的形态了</strong>：BP 工作台的应对分析曾把「元流之子(坦克)」压成裸「元流之子」，页面上只写「元流之子 + 女娲」，既看不出是元坦还是元辅，头像也只剩一个「元」字。现在按形态显示，分组仍按 Pick 口径把五形态算一个英雄，同一组合不会被拆成五份。</li>
+<li><strong>英雄头像不再退化成首字</strong>：教练档案等页面的英雄对象只带名字不带图标，遇到查不到就显示首字，「元流之子」全族都变成「元」。现在描不到图标时会回查一次英雄目录，五个形态都能正常出头像。</li>
+<li><strong>清掉 8 个文件的 UTF-8 BOM</strong>：BOM 会让 <code>ast.parse</code> 等工具报 <code>invalid non-printable character U+FEFF</code>，打包校验曾因此失败。同时新增闸门测试，仓库里再出现 BOM 直接失败。</li>
+<li><strong>删掉重复路由与死文件</strong>：<code>/official-entry/template</code> 曾注册两次（函数体完全相同），删掉一份；<code>web/collection-guide.html</code> 全站无引用，一并删除。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.14'><div class='cl-head'><h2>v3.5.14</h2><span class='cl-date'>2026-12-03</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>单局分析的占比出数了</strong>：对位行的输出占比、承伤占比、经济占比、对塔伤害占比、控制占比以前显示「暂无数据」。营地面板只下发原始量（对英雄输出、承伤、经济、对塔、控制），这几个百分比是营地拿队伍合计算好才显示的，接口里没有；现在按同队合计在同一口径下算出来补齐，规则中心读的也是这批字段，两边不会对不上。</li>
+<li><strong>补上三个分均指标</strong>：分均对英雄输出（hdpm）、分均承伤（tpm）、分均经济（gpm）。此前十人只有原始量、没有除时长。</li>
+<li><strong>返回到来路</strong>：从大场分析点进某一局，返回现在回大场，不再固定跳「单局分析」列表；英雄、选手、战队档案同理。用 hashchange 的 oldURL 记住来路，识别不了才退回原来的列表页。</li>
+<li><strong>反野总经济</strong>：营地这个接口不下发，该行保持「暂无数据」，不编数。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.13'><div class='cl-head'><h2>v3.5.13</h2><span class='cl-date'>2026-12-02</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>复盘页十人表沿用同一套分路纠正</strong>：营地这一侧五路互斥时原样显示；出现重复或缺失（重开局、双人路、采集异常）时，按赛训组建的选手卡重新落位，卡里也没有的人标「未标注」，不会有人被挤掉。与匹配页共用 <code>lane_resolver</code> 同一口径。</li>
+<li><strong>战队分析与 BP 的分路聚合同样纠正</strong>：战队分析读营地面板时保留原始分路码，按选手卡（营地昵称 → 选手档案）判定；营地正常时一个字都不改。面板缓存是被多处共用的字典，纠正前先克隆名单，不会把纠正过的分路串到其它页面。</li>
+<li>两处口径与 3.5.12 的匹配页完全一致：<strong>营地优先 → 选手卡兜底 → 未标注</strong>，任何一步都不猜。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.12'><div class='cl-head'><h2>v3.5.12</h2><span class='cl-date'>2026-12-02</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>营地分路重复时按选手卡纠正</strong>：营地对局里偶尔会出现同一侧两个人同一分路（五人五路对不上）。匹配与编组页现在会先判定有没有重复：重复时，营地里只有一个人的那几路原样保留，落在重复分路上的选手按赛训组建的选手卡重新落位并标「档案」，没有卡或卡也冲突的标「未标注」；提示条合并成一条放在两栏之上，两侧表格不再错行。营地正常时完全不看选手卡。</li>
+<li><strong>重开局打标签</strong>：只打几十秒、双方零人头、经济停在起步值的局（选到 4 个同类职业会触发重开）在复盘页打「重开局」徽标，提示分路是禁选阶段的初始分配、经济与胜率不要当正常局看。不从列表里删掉。</li>
+<li><strong>修正 3.5.11 的误导提示</strong>：之前写「营地记串了，请回采集页补采」是错的——营地记录的是这一局的实际站位（坐标抽查已证实），那句话会让人去补一份本来就对的数据。</li>
+<li><strong>对位分析按分路配对</strong>：选手洞察原来用 <code>opp_roles[i]</code> 按下标配对，而营地两侧名单顺序并不按分路排（90 局 180 个阵营里按分路升序的是 0 个），等于随机找一个对手比。现在按分路配对，对面同一路多人或无人时留空标「未标注」。</li>
+<li><strong>新增营地分路体检</strong>：<code>scripts/audit_camp_lanes.py</code> 只读扫描全部营地面板，列出分路重复、分路缺失、与选手历史不符的局，重开局自动排除；<code>--json</code> 供机器读，<code>--strict</code> 供 CI。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.11'><div class='cl-head'><h2>v3.5.11</h2><span class='cl-date'>2026-12-02</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>同一分路多人不再丢人</strong>：自定义房间会互相帮队友抢英雄、也会换线，营地偶尔把两名选手记成同一分路。复盘页以前「一格一人」，第二个人被静默丢弃，空出来的分路显示「未匹配」——看起来像某个选手消失了。现在同一分路并列显示，并挂「分路冲突 · N 人」角标。</li>
+<li><strong>认不出的分路标「未标注」</strong>：以前不认识的 position 一律当「游走」，会和真游走再撞一次；现在单独成行显示「未标注」。</li>
+<li><strong>匹配与编组页把重复分路的局挑出来</strong>：该侧有重复时给提示条，重复行的位置列打「重复」角标，并提示回采集页补采。</li>
+<li><strong>不做猜测</strong>：分路一律按营地原样显示，不用英雄池或历史分路自动纠正——抢英雄的场景下英雄本来就不可信。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.10'><div class='cl-head'><h2>v3.5.10</h2><span class='cl-date'>2026-12-02</span></div>
+<h3>更新摘要</h3>
+<ul>
+<li><strong>删除的对局不再回到战队分析</strong>：采集页删掉一局之后，营地同步会把这一局的面板重新拉回来，而战队分析只读面板、不看匹配记录 —— 于是删掉的局又冒出来，又没有归属和战队卡，整组显示成「未确认对手」。现在删除动作会落一个目录级标记，战队分析、对手画像、对局简报统一忽略已删对局。</li>
+<li><strong>升级后自动补历史删除</strong>：以前删过的局在磁盘上没有标记，启动读分析时会按变更日志自动补齐，赛训组不需要重新删一遍。</li>
+<li><strong>撤销删除能恢复</strong>：删除记录被撤销后，对应的局会从标记里摘掉，重新回到分析里，不会永久消失。</li>
+<li><strong>删掉的战队卡仍保留历史队名</strong>：战队卡被删除（软删除）后不再作为可选对手出现在匹配/建卡里，但它打过的对局仍显示真实队名，不再整组回落成「未确认对手 · xxxxx」。</li>
+<li><strong>诊断脚本结论与页面一致</strong>：<code>scripts/diagnose_team_resolution.py</code> 单独列出「已删除 N 局」，并按页面口径给结论，不会再让赛训组去补一堆早就删掉的对局。</li>
+</ul>
+</section>
+<section class='cl-version' id='v3.5.9'><div class='cl-head'><h2>v3.5.9</h2><span class='cl-date'>2026-12-02</span></div>
 <h3>更新摘要</h3>
 <ul>
 <li><strong>英雄职业构成按本局分路计算</strong>：铠打野算「战野」、打对抗路算「战边」。以前一律用英雄的默认类型，导致一个打野选手的英雄池里出现一堆战边/坦边，看起来像打错了位置；现在优先取规则中心英雄标签里「该分路对应的类型」，没有映射时才回落默认类型。</li>
@@ -2152,7 +2219,6 @@
       </nav>
       <nav class="footer-col" aria-label="支持">
         <h2>支持</h2>
-        <a href="https://afdian.com/a/kplscrim" target="_blank" rel="noopener">赞助作者 · 爱发电</a>
         <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/blob/main/LICENSE">许可协议</a>
         <a href="download.html">系统要求</a>
         <button class="footer-link-btn" type="button" data-copy="1136567445" data-copied="已复制群号">QQ 群 1136567445</button>
