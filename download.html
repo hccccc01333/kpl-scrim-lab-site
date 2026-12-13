@@ -8,13 +8,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="雨乐王者赛训数据工具">
 <meta property="og:title" content="下载 Windows 版 — 雨乐赛训">
-<meta property="og:description" content="安装包内置 Python 运行时与依赖，数据只写本机 data 目录。3.6.2 仍需手动安装一次：下载完整包覆盖安装，data/ 原样保留；装好后恢复自动更新。">
+<meta property="og:description" content="安装包内置 Python 运行时与依赖，数据只写本机 data 目录。3.6.2 仍需手动安装一次：保留旧目录，解压完整包到新目录，再迁移数据和配置；装好后恢复自动更新。">
 <meta property="og:image" content="https://hccccc01333.github.io/kpl-scrim-lab-site/assets/img/v3-hero.png">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
 <meta property="og:url" content="https://hccccc01333.github.io/kpl-scrim-lab-site/download.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="下载 雨乐王者赛训数据工具 Windows 版。安装包内置 Python 运行时与依赖，数据只写本机 data 目录；3.6.2 仍需手动安装一次，完整包覆盖安装即可，装好后恢复自动更新。">
+<meta name="description" content="下载 雨乐王者赛训数据工具 Windows 版。安装包内置 Python 运行时与依赖，数据只写本机 data 目录；3.6.2 仍需手动安装一次，请将完整包解压到新目录，再迁移数据和配置，装好后恢复自动更新。">
 <meta name="theme-color" content="#fafafa">
 <link rel="canonical" href="https://hccccc01333.github.io/kpl-scrim-lab-site/download.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
@@ -110,7 +110,7 @@
       </div>
 
       <h1 class="dl-title">装在这台电脑上，<br>数据留在本机。</h1>
-      <p class="dl-lede">安装包内置 Python 运行时与全部依赖，不需要管理员权限，也不需要账号。<b>3.6.2 仍需手动安装一次</b>：下载完整包，覆盖到原来的安装目录，<code>data/</code> 原样保留；装好 3.6.2 后，之后的版本恢复自动更新。</p>
+      <p class="dl-lede">安装包内置 Python 运行时与全部依赖，不需要管理员权限，也不需要账号。<b>3.6.2 仍需手动安装一次</b>：保留旧目录，把完整包解压到新文件夹，再迁移 <code>data/</code> 和用户配置；装好 3.6.2 后，之后的版本恢复自动更新。</p>
 
       <div class="dl-cards">
         <a class="dl-card" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases/tag/v3.6.2">
@@ -133,7 +133,7 @@
         <div><dt>系统</dt><dd>Windows 10 / 11 · 64 位</dd></div>
         <div><dt>运行时</dt><dd>已内置，无需另装</dd></div>
         <div><dt>权限</dt><dd>不需要管理员</dd></div>
-        <div><dt>更新</dt><dd>手动覆盖，保留 data/</dd></div>
+        <div><dt>更新</dt><dd>新目录安装，迁移数据与配置</dd></div>
       </dl>
     </div>
   </section>
@@ -155,8 +155,8 @@
           <li><b>01</b><span>Gitee：下载 2 个分片和「合并并解压-2片.bat」，放进同一个文件夹，双击合并。</span></li>
           <li><b>02</b><span>解压到一个<b>新文件夹</b>（如 <code>D:\KPL赛训工具-3.6.2</code>），不要覆盖旧目录。</span></li>
           <li><b>03</b><span>把旧目录的<b>整个 <code>data</code> 文件夹</b>复制到新目录——规则中心全部规则都在里面。</span></li>
-          <li><b>04</b><span>再复制旧目录里的用户文件（有才复制）：旧版英雄标签 <code>resources\hero_tags.json</code> → 新目录 <code>data\facts\hero_tags.json</code>（旧目录已有 <code>data\facts\hero_tags.json</code> 就不要覆盖）；<code>.env</code>、<code>camp_auth.json</code>、<code>camp_config.json</code>、<code>update_config.json</code>。</span></li>
-          <li><b>05</b><span>在新目录双击「启动工作台.bat」，确认对局、规则中心、英雄标签、赛事快照都在；确认后再归档旧目录，快捷方式改指新目录。</span></li>
+          <li><b>04</b><span>再复制旧目录里的用户文件（有才复制）：旧版英雄标签 <code>resources\hero_tags.json</code> → 新目录 <code>data\facts\hero_tags.json</code>（旧目录已有 <code>data\facts\hero_tags.json</code> 就不要覆盖）；<code>.env</code>、<code>camp_auth.json</code>、<code>camp_config.json</code>。不要用旧的 <code>update_config.json</code> 覆盖新版；有自定义更新设置时，先确认不再指向旧地址，再单独迁移。</span></li>
+          <li><b>05</b><span>在新目录双击「启动工作台.bat」，确认版本、对局、规则中心、英雄标签、赛事快照和营地授权均正常；确认后再归档旧目录，快捷方式改指新目录。</span></li>
         </ol>
       </div>
     </div>

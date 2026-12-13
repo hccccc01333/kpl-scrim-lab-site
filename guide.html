@@ -60,7 +60,7 @@
       "name": "更新会覆盖我的比赛数据吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 data/（对局、选手、规则中心全部规则）复制过去，再补旧版 resources/hero_tags.json 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 data/。3.6.3 起，自动更新前还会先把 data/ 打包到 data/backups/。"
+        "text": "按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 data/（对局、选手、规则中心全部规则）复制过去，再补旧版 resources/hero_tags.json 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 data/。"
       }
     },
     {
@@ -170,28 +170,14 @@
     </nav>
 
     <div class="doc">
-<h2 id="install">两种装法，选一个</h2>
-<div class="table-scroll" role="region" aria-label="两种安装方式对比" tabindex="0">
-  <table class="doc-table doc-table--split">
-    <tr><th>方式</th><th>适合</th><th>怎么用</th></tr>
-    <tr>
-      <td><strong>安装包</strong>（推荐）</td>
-      <td>日常使用、给教练组部署</td>
-      <td>双击 <code>KPL-Scrim-Lab-3.6.2-setup.exe</code>，按提示装到当前用户目录（不需要管理员权限）</td>
-    </tr>
-    <tr>
-      <td><strong>免安装包</strong></td>
-      <td>不想写注册表、放 U 盘带走</td>
-      <td>解压 <code>KPL-Scrim-Lab-3.6.2-full.zip</code> 到固定目录，双击 <code>启动工作台.bat</code></td>
-    </tr>
-  </table>
-</div>
+<h2 id="install">用完整包安装</h2>
+<p>下载 <code>KPL-Scrim-Lab-3.6.2-full.zip</code>，解压到独立文件夹后双击 <code>启动工作台.bat</code>。旧版迁移请先保留旧目录，并按<a href="download.html#dl-manual">下载页的迁移步骤</a>处理数据和配置。</p>
 
 <h2 id="first-run">装完第一次启动</h2>
 <ol class="steps">
   <li>
     <h3>启动</h3>
-    <p>安装版双击桌面「雨乐赛训」；免安装版双击 <code>启动工作台.bat</code>。</p>
+    <p>在解压后的目录双击 <code>启动工作台.bat</code>。</p>
     <p>服务在后台启动，就绪后自动打开浏览器，地址是 <code>127.0.0.1:8766</code>。没有控制台窗口，也不会因为关掉浏览器而停止。</p>
     <p>第一次打开如果还没有对局，首屏会给三条路：<strong>扫码采集</strong>（推荐）、<strong>看一场示例</strong>、<strong>导入表格 / 截图</strong>；选一条就能开始，不需要先看懂所有页面。</p>
     <p>如果之前用的是免安装版，首页会自动发现旧数据目录，显示局数与更新时间，点「搬到这台电脑」就把整个库搬过来（回放与录屏可选）。旧目录不会被改动，当前库已有对局时不会执行。</p>
@@ -211,7 +197,7 @@
 </ol>
 
 <h2 id="upgrade">以后怎么升级</h2>
-<p><strong>3.6.0 与 3.6.1 是手动安装版。</strong>下载完整包，覆盖到原来的安装目录，重启工作台即可。<code>data</code>、<code>.env</code>、营地授权不在覆盖范围内，对局、选手、规则、英雄标签都会保留；3.7.0 起回到常规更新流程。</p>
+<p><strong>3.6.0～3.6.2 是手动迁移版本。</strong>升级到 3.6.2 时，请保留旧目录、在新文件夹解压完整包，并按<a href="download.html#dl-manual">下载页步骤</a>迁移数据与用户配置。确认新目录正常后，再归档旧目录。</p>
 <p>Gitee 的完整包受单附件 100 MB 限制，会切成 <code>.001</code> / <code>.002</code> 两片，另附一个 <code>合并并解压-2片.bat</code>：2 片下载到同一个文件夹，双击脚本就会自动合并并解压；缺一片合并会失败。GitHub 是单文件，直接解压。</p>
 <p>3.6.1 起，完全离线的机器也可以让作者把 <code>patch-版本号.zip</code> 发过来，用「检查更新」里的本地更新包入口装。</p>
 
@@ -243,7 +229,7 @@
   </li>
   <li>
     <h3>迁移</h3>
-    <p>新电脑装好后，把旧机器的 <code>data</code> 覆盖过去，重启工作台即可延续全部记录。</p>
+<p>在新电脑解压到独立目录，按<a href="download.html#dl-manual">迁移步骤</a>复制旧数据和需要保留的配置。先验证记录和设置，再处理旧副本。</p>
   </li>
   <li>
     <h3>卸载</h3>
@@ -272,7 +258,7 @@
   </details>
   <details>
     <summary>更新会覆盖我的比赛数据吗？</summary>
-    <p>按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 <code>data/</code>（对局、选手、规则中心全部规则）复制过去，再补旧版 <code>resources/hero_tags.json</code> 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 <code>data/</code>。3.6.3 起，自动更新前还会先把 <code>data/</code> 打包到 <code>data/backups/</code>。</p>
+    <p>按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 <code>data/</code>（对局、选手、规则中心全部规则）复制过去，再补旧版 <code>resources/hero_tags.json</code> 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 <code>data/</code>。</p>
   </details>
   <details>
     <summary>安装时 Windows 提示「未知发布者」怎么办？</summary>
@@ -295,7 +281,7 @@
       <ol class="guide-fails">
         <li><b>01</b><div><strong>「装完没反应」</strong><p>服务在后台启动，浏览器会自动打开；没弹就手动访问 <code>127.0.0.1:8766</code>。</p></div></li>
         <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
-        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>按下载页步骤做不会：先装到新文件夹，复制整个 <code>data/</code>（规则全在里面），再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。3.6.3 起自动更新前会先把 <code>data/</code> 备份到 <code>data/backups/</code>。</p></div></li>
+        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>按下载页步骤做不会：先装到新文件夹，复制整个 <code>data/</code>（规则全在里面），再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。</p></div></li>
       </ol>
     </div>
   </section>
