@@ -60,7 +60,7 @@
       "name": "更新会覆盖我的比赛数据吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 data/（对局、选手、规则中心全部规则）复制过去，再补旧版 resources/hero_tags.json 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 data/。"
+        "text": "按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 data/（对局、选手、规则中心全部规则）复制过去，再补旧版 resources/hero_tags.json 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 data/。3.6.3 起，自动更新前还会先把 data/ 打包到 data/backups/。"
       }
     },
     {
@@ -272,7 +272,7 @@
   </details>
   <details>
     <summary>更新会覆盖我的比赛数据吗？</summary>
-    <p>按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 <code>data/</code>（对局、选手、规则中心全部规则）复制过去，再补旧版 <code>resources/hero_tags.json</code> 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 <code>data/</code>。</p>
+    <p>按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 <code>data/</code>（对局、选手、规则中心全部规则）复制过去，再补旧版 <code>resources/hero_tags.json</code> 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 <code>data/</code>。3.6.3 起，自动更新前还会先把 <code>data/</code> 打包到 <code>data/backups/</code>。</p>
   </details>
   <details>
     <summary>安装时 Windows 提示「未知发布者」怎么办？</summary>
@@ -295,7 +295,7 @@
       <ol class="guide-fails">
         <li><b>01</b><div><strong>「装完没反应」</strong><p>服务在后台启动，浏览器会自动打开；没弹就手动访问 <code>127.0.0.1:8766</code>。</p></div></li>
         <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
-        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>按下载页步骤做不会：先装到新文件夹，复制整个 <code>data/</code>（规则全在里面），再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。</p></div></li>
+        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>按下载页步骤做不会：先装到新文件夹，复制整个 <code>data/</code>（规则全在里面），再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。3.6.3 起自动更新前会先把 <code>data/</code> 备份到 <code>data/backups/</code>。</p></div></li>
       </ol>
     </div>
   </section>
