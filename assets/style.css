@@ -1362,6 +1362,15 @@ dd {
   color: var(--celadon-light);
 }
 
+/* 终端里的代码整块显示：不要按行套上正文 code 的底色与圆角 */
+.terminal pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
 /* ---------- 最近更新 ---------- */
 
 .updates {

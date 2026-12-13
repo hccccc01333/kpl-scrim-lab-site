@@ -20,12 +20,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/noto-serif-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v6.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v14.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v21.css?v=3f2914a919">
+<link rel="stylesheet" href="assets/style.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v6.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v14.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v21.css?v=51c1681157">
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/site.js?v=3f2914a919" defer></script>
+<script src="assets/site.js?v=51c1681157" defer></script>
 <link rel="alternate" type="application/rss+xml" title="雨乐王者赛训数据工具 · 更新日志" href="feed.xml">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -60,7 +60,7 @@
       "name": "更新会覆盖我的比赛数据吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不会。增量更新只替换程序文件，data、.env 与营地授权不在更新范围内；更新失败会自动回滚到上一版本。卸载程序也不会删除 data。"
+        "text": "不会。手动覆盖安装只替换程序文件，data、.env 与营地授权不在覆盖范围内。卸载程序也不会删除 data。"
       }
     },
     {
@@ -76,7 +76,7 @@
       "name": "收费吗？俱乐部用需要授权吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "代码采用 AGPL-3.0-or-later：个人、俱乐部、训练机构内部使用都免费；把修改后的版本作为服务提供时要同样开源。闭源集成或贴牌需要商业授权，见 LICENSE 或联系作者。"
+        "text": "3.5.16 及之前的版本采用 AGPL-3.0-or-later：个人、俱乐部、训练机构内部使用都免费；把修改后的版本作为服务提供时要同样开源，对应源码见 源码归档。3.6.0 起的新版本为闭源发行，闭源集成或贴牌需要商业授权，见 LICENSE 或联系作者。"
       }
     }
   ]
@@ -102,7 +102,7 @@
       <a href="product.html">产品</a>
       <a href="metrics.html">数据口径</a>
       <a href="privacy.html">数据主权</a>
-      <a href="opensource.html">源码</a>
+      <a href="opensource.html">源码归档</a>
       <a href="guide.html" aria-current="page">安装说明</a>
       <a href="changelog.html">更新日志</a>
     </nav>
@@ -128,7 +128,7 @@
       <a href="product.html">产品<span>02</span></a>
       <a href="metrics.html">数据口径<span>03</span></a>
       <a href="privacy.html">数据主权<span>04</span></a>
-      <a href="opensource.html">源码<span>04</span></a>
+      <a href="opensource.html">源码归档<span>04</span></a>
       <a href="guide.html">安装说明<span>05</span></a>
       <a href="changelog.html">更新日志<span>06</span></a>
     </nav>
@@ -144,7 +144,7 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>安装与升级</p>
-        <p class="hero-edition">v3.5.16　2026-12-06</p>
+        <p class="hero-edition">v3.6.2　2026-12-11</p>
       </div>
 
       <h1 class="page-title">装好一次，<br>之后不用再折腾。</h1>
@@ -177,12 +177,12 @@
     <tr>
       <td><strong>安装包</strong>（推荐）</td>
       <td>日常使用、给教练组部署</td>
-      <td>双击 <code>KPL-Scrim-Lab-3.5.16-setup.exe</code>，按提示装到当前用户目录（不需要管理员权限）</td>
+      <td>双击 <code>KPL-Scrim-Lab-3.6.2-setup.exe</code>，按提示装到当前用户目录（不需要管理员权限）</td>
     </tr>
     <tr>
       <td><strong>免安装包</strong></td>
       <td>不想写注册表、放 U 盘带走</td>
-      <td>解压 <code>KPL-Scrim-Lab-3.5.16-full.zip</code> 到固定目录，双击 <code>启动工作台.bat</code></td>
+      <td>解压 <code>KPL-Scrim-Lab-3.6.2-full.zip</code> 到固定目录，双击 <code>启动工作台.bat</code></td>
     </tr>
   </table>
 </div>
@@ -211,9 +211,9 @@
 </ol>
 
 <h2 id="upgrade">以后怎么升级</h2>
-<p>启动后工作台会在右下角静默检查新版本，发现更新时点「立即更新」：下载增量包 → 校验 SHA-256 → 暂存 → 重启替换 → 健康检查，失败自动回滚到上一版本。<code>data</code>、<code>.env</code>、营地授权不在更新范围内。</p>
-<p>国内网络会优先从 Gitee 镜像检查更新，GitHub 只作为海外备用；更新包和清单都带 SHA-256，下载不完整不会替换程序。</p>
-<p>完全离线的机器，可以让作者把 <code>patch-版本号.zip</code> 发过来，在更新提示里选「选择本地更新包」。</p>
+<p><strong>3.6.0 与 3.6.1 是手动安装版。</strong>下载完整包，覆盖到原来的安装目录，重启工作台即可。<code>data</code>、<code>.env</code>、营地授权不在覆盖范围内，对局、选手、规则、英雄标签都会保留；3.7.0 起回到常规更新流程。</p>
+<p>Gitee 的完整包受单附件 100 MB 限制，会切成 <code>.001</code> / <code>.002</code> 两片，另附一个 <code>合并并解压-2片.bat</code>：2 片下载到同一个文件夹，双击脚本就会自动合并并解压；缺一片合并会失败。GitHub 是单文件，直接解压。</p>
+<p>3.6.1 起，完全离线的机器也可以让作者把 <code>patch-版本号.zip</code> 发过来，用「检查更新」里的本地更新包入口装。</p>
 
 <div class="note note--warn">
   <strong>Windows 提示「未知发布者」？</strong>
@@ -232,7 +232,7 @@
     <tr><td><code>部署说明.txt</code></td><td>面向教练组的操作手册</td></tr>
   </table>
 </div>
-<p style="margin-top:14px">源码运行用户额外需要 <code>安装依赖.bat</code> 与 <code>更新代码.bat</code>；免安装包用户用不到。</p>
+<p style="margin-top:14px">3.5.16 及之前从源码运行的用户（见 <a href="opensource.html">源码归档</a>）额外需要 <code>安装依赖.bat</code> 与 <code>更新代码.bat</code>；免安装包用户用不到。</p>
 
 <h2 id="data">数据、备份与迁移</h2>
 <p>所有数据保存在安装目录的 <code>data</code> 文件夹：数据库、比赛记录、导入文件、授权、备份都在里面。</p>
@@ -272,7 +272,7 @@
   </details>
   <details>
     <summary>更新会覆盖我的比赛数据吗？</summary>
-    <p>不会。增量更新只替换程序文件，data、.env 与营地授权不在更新范围内；更新失败会自动回滚到上一版本。卸载程序也不会删除 data。</p>
+    <p>不会。手动覆盖安装只替换程序文件，data、.env 与营地授权不在覆盖范围内。卸载程序也不会删除 data。</p>
   </details>
   <details>
     <summary>安装时 Windows 提示「未知发布者」怎么办？</summary>
@@ -280,7 +280,7 @@
   </details>
   <details>
     <summary>收费吗？俱乐部用需要授权吗？</summary>
-    <p>代码采用 AGPL-3.0-or-later：个人、俱乐部、训练机构内部使用都免费；把修改后的版本作为服务提供时要同样开源。闭源集成或贴牌需要商业授权，见 <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/blob/main/LICENSE">LICENSE</a> 或联系作者。</p>
+    <p>3.5.16 及之前的版本采用 AGPL-3.0-or-later：个人、俱乐部、训练机构内部使用都免费；把修改后的版本作为服务提供时要同样开源，对应源码见 <a href="opensource.html">源码归档</a>。3.6.0 起的新版本为闭源发行，闭源集成或贴牌需要商业授权，见 <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">LICENSE</a> 或联系作者。</p>
   </details>
 </div>
     </div>
@@ -295,7 +295,7 @@
       <ol class="guide-fails">
         <li><b>01</b><div><strong>「装完没反应」</strong><p>服务在后台启动，浏览器会自动打开；没弹就手动访问 <code>127.0.0.1:8766</code>。</p></div></li>
         <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
-        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>不会。增量更新只替换程序文件，<code>data</code>、<code>.env</code> 与营地授权不在更新范围内，失败自动回滚。</p></div></li>
+        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>不会。覆盖安装只替换程序文件，<code>data</code>、<code>.env</code> 与营地授权不在覆盖范围内。</p></div></li>
       </ol>
     </div>
   </section>
@@ -327,7 +327,7 @@
         <a href="product.html">四步链路</a>
         <a href="metrics.html">数据口径</a>
         <a href="privacy.html">数据主权</a>
-        <a href="opensource.html">源码</a>
+        <a href="opensource.html">源码归档</a>
         <a href="download.html">下载</a>
         <a href="changelog.html">更新日志</a>
       </nav>
@@ -335,28 +335,28 @@
         <h2>帮助</h2>
         <a href="guide.html">安装说明</a>
         <a href="guide.html#faq">常见问题</a>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/issues">反馈问题</a>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app">源码仓库</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/issues">反馈问题</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">仓库首页</a>
       </nav>
       <nav class="footer-col" aria-label="支持">
         <h2>支持</h2>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/blob/main/LICENSE">许可协议</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">许可协议</a>
         <a href="download.html">系统要求</a>
         <button class="footer-link-btn" type="button" data-copy="1136567445" data-copied="已复制群号">QQ 群 1136567445</button>
       </nav>
     </div>
     <div class="footer-gh">
       <div class="footer-gh-main">
-        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=3f2914a919" alt="Rainfun 的头像" width="64" height="64">
+        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=51c1681157" alt="Rainfun 的头像" width="64" height="64">
         <div>
           <p class="footer-gh-kicker"><b>Rainfun</b> · 独立开发者</p>
-          <p class="footer-gh-title"><a href="https://github.com/hccccc01333/kpl-scrim-lab-app">源码都在 GitHub 上</a></p>
-          <p class="footer-gh-repo">github.com/hccccc01333/kpl-scrim-lab-app</p>
+          <p class="footer-gh-title"><a href="opensource.html">闭源发行，历史版本源码见归档</a></p>
+          <p class="footer-gh-repo">gitee.com/Rainfun42/kpl-scrim-lab-app</p>
         </div>
       </div>
       <div class="footer-gh-side">
         <p class="footer-gh-meta"><span>Python</span><span>★ 1</span><span>最近提交 2026-11-17</span></p>
-        <a class="btn btn--ghost" href="https://github.com/hccccc01333/kpl-scrim-lab-app">去仓库看看 </a>
+        <a class="btn btn--ghost" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">去仓库看看 </a>
       </div>
     </div>
     <div class="footer-legal">

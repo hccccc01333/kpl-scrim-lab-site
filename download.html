@@ -8,24 +8,24 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="雨乐王者赛训数据工具">
 <meta property="og:title" content="下载 Windows 版 — 雨乐赛训">
-<meta property="og:description" content="安装包内置 Python 运行时与依赖，数据只写本机 data 目录。安装版 106 MB，免安装版 138 MB，个人与非营利使用免费。">
+<meta property="og:description" content="安装包内置 Python 运行时与依赖，数据只写本机 data 目录。3.6.2 仍需手动安装一次：下载完整包覆盖安装，data/ 原样保留；装好后恢复自动更新。">
 <meta property="og:image" content="https://hccccc01333.github.io/kpl-scrim-lab-site/assets/img/v3-hero.png">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
 <meta property="og:url" content="https://hccccc01333.github.io/kpl-scrim-lab-site/download.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="下载 雨乐王者赛训数据工具 Windows 版。安装包内置 Python 运行时与依赖，数据只写本机 data 目录，个人与非营利使用免费。">
+<meta name="description" content="下载 雨乐王者赛训数据工具 Windows 版。安装包内置 Python 运行时与依赖，数据只写本机 data 目录；3.6.2 仍需手动安装一次，完整包覆盖安装即可，装好后恢复自动更新。">
 <meta name="theme-color" content="#fafafa">
 <link rel="canonical" href="https://hccccc01333.github.io/kpl-scrim-lab-site/download.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/noto-serif-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v6.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v14.css?v=3f2914a919">
-<link rel="stylesheet" href="assets/v21.css?v=3f2914a919">
+<link rel="stylesheet" href="assets/style.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v6.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v14.css?v=51c1681157">
+<link rel="stylesheet" href="assets/v21.css?v=51c1681157">
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/site.js?v=3f2914a919" defer></script>
+<script src="assets/site.js?v=51c1681157" defer></script>
 <link rel="alternate" type="application/rss+xml" title="雨乐王者赛训数据工具 · 更新日志" href="feed.xml">
 <script type="application/ld+json">
 {
@@ -38,9 +38,8 @@
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "inLanguage": "zh-CN",
-  "softwareVersion": "3.5.16",
-  "downloadUrl": "https://github.com/hccccc01333/kpl-scrim-lab-app/releases/download/v3.5.16/KPL-Scrim-Lab-3.5.16-full.zip",
-  "license": "https://github.com/hccccc01333/kpl-scrim-lab-app/blob/main/LICENSE",
+  "softwareVersion": "3.6.2",
+  "license": "https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
 }
 </script>
@@ -65,7 +64,7 @@
       <a href="product.html">产品</a>
       <a href="metrics.html">数据口径</a>
       <a href="privacy.html">数据主权</a>
-      <a href="opensource.html">源码</a>
+      <a href="opensource.html">源码归档</a>
       <a href="guide.html">安装说明</a>
       <a href="changelog.html">更新日志</a>
     </nav>
@@ -91,7 +90,7 @@
       <a href="product.html">产品<span>02</span></a>
       <a href="metrics.html">数据口径<span>03</span></a>
       <a href="privacy.html">数据主权<span>04</span></a>
-      <a href="opensource.html">源码<span>04</span></a>
+      <a href="opensource.html">源码归档<span>04</span></a>
       <a href="guide.html">安装说明<span>05</span></a>
       <a href="changelog.html">更新日志<span>06</span></a>
     </nav>
@@ -107,32 +106,26 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>下载 · Windows 版</p>
-        <p class="hero-edition">v3.5.16　2026-12-06</p>
+        <p class="hero-edition">v3.6.2　2026-12-11　手动安装版</p>
       </div>
 
       <h1 class="dl-title">装在这台电脑上，<br>数据留在本机。</h1>
-      <p class="dl-lede">安装包内置 Python 运行时与全部依赖，不需要管理员权限，也不需要账号。第一次打开就会引导你扫码采集、导入表格，或者先看示例。</p>
+      <p class="dl-lede">安装包内置 Python 运行时与全部依赖，不需要管理员权限，也不需要账号。<b>3.6.2 仍需手动安装一次</b>：下载完整包，覆盖到原来的安装目录，<code>data/</code> 原样保留；装好 3.6.2 后，之后的版本恢复自动更新。</p>
 
       <div class="dl-cards">
-        <a class="dl-card" href="https://github.com/hccccc01333/kpl-scrim-lab-app/releases/download/v3.5.16/KPL-Scrim-Lab-3.5.16-full.zip">
-          <span class="dl-card-tag">推荐</span>
-          <span class="dl-card-name">免安装版</span>
-          <span class="dl-card-size">170<em>MB</em></span>
-          <span class="dl-card-meta">.zip · 解压即用 · 已内置 OCR 运行时 · 可放 U 盘带走</span>
-          <span class="dl-card-go" aria-hidden="true">↓</span>
-        </a>
-        <a class="dl-card" href="https://github.com/hccccc01333/kpl-scrim-lab-app/releases/download/v3.5.16/patch-3.5.16.zip">
-          <span class="dl-card-name">增量升级包</span>
-          <span class="dl-card-size">54<em>MB</em></span>
-          <span class="dl-card-meta">.zip · 已经在用旧版本时只下这个 · 覆盖解压</span>
+        <a class="dl-card" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases/tag/v3.6.2">
+          <span class="dl-card-tag">国内推荐 · Gitee</span>
+          <span class="dl-card-name">完整包 · 分片下载</span>
+          <span class="dl-card-size">186<em>MB 左右 · 2 片</em></span>
+          <span class="dl-card-meta">.zip 拆成 .001 / .002 共 2 片，配一个「合并并解压-2片.bat」。全部文件放进同一个文件夹，双击脚本就自动合并、自动解压。</span>
           <span class="dl-card-go" aria-hidden="true">↓</span>
         </a>
       </div>
 
-
       <p class="dl-alt">
-        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases" target="_blank" rel="noopener">Gitee 旧版镜像（1.6.x）</a>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/releases/tag/v3.5.16" target="_blank" rel="noopener">校验和 / 全部文件</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases/tag/v3.6.2" target="_blank" rel="noopener">Gitee 发行版（2 片 + 合并脚本）</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases/tag/v3.6.2" target="_blank" rel="noopener">版本页 / 全部文件</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/releases" target="_blank" rel="noopener">Gitee 历史版本</a>
         <a href="guide.html">安装与升级说明</a>
       </p>
 
@@ -140,26 +133,28 @@
         <div><dt>系统</dt><dd>Windows 10 / 11 · 64 位</dd></div>
         <div><dt>运行时</dt><dd>已内置，无需另装</dd></div>
         <div><dt>权限</dt><dd>不需要管理员</dd></div>
-        <div><dt>更新</dt><dd>增量替换，失败回滚</dd></div>
+        <div><dt>更新</dt><dd>手动覆盖，保留 data/</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="section--black dl-black" aria-labelledby="dl-warn">
+  <section class="section--black dl-black" aria-labelledby="dl-manual">
     <div class="shell">
       <div class="dl-black-head">
-        <span class="sec-index sec-index--light">安装前</span>
-        <h2 id="dl-warn">没有代码签名，<br>会提示「未知发布者」。</h2>
+        <span class="sec-index sec-index--light">手动安装</span>
+        <h2 id="dl-manual">3.6.2 也要手动装一次，<br>覆盖上去就行。</h2>
       </div>
       <div class="dl-black-body">
         <div>
-          <p>安装包由个人开发者发布，没有购买<span class="nb">代码签名</span>证书。Windows <span class="nb">第一次</span>运行会拦一次，这是正常提示，不是文件坏了，也不必<span class="nb">关闭</span> Defender。</p>
+          <p>3.6.2 仍需手动换一次完整包：更新通道换了仓库，旧版里写死的清单地址已经失效，装不进自动补丁。装好 3.6.2 之后，后续版本恢复自动更新。</p>
+          <p>解压后把得到的目录覆盖到原安装位置即可。对局、选手、规则、英雄标签都在 <code>data</code> 目录里，覆盖不碰它：<code>.env</code> 与营地授权同样保留。</p>
+          <p>没有购买代码签名证书，Windows 可能提示「未知发布者」，这是正常提示，点「更多信息 → 仍要运行」，不必关闭 Defender。</p>
           <p class="support-line">装不上，或者识别不对？进 QQ 群 <b>1136567445</b><button class="copy-chip" type="button" data-copy="1136567445" data-copied="已复制群号">复制群号</button></p>
         </div>
         <ol class="dl-steps">
-          <li><b>01</b><span>双击安装包，等 SmartScreen 弹出</span></li>
-          <li><b>02</b><span>点「更多信息 → 仍要运行」</span></li>
-          <li><b>03</b><span>安装完成，工作台自动打开</span></li>
+          <li><b>01</b><span>Gitee：把 2 个分片和「合并并解压-2片.bat」下载到同一个文件夹</span></li>
+          <li><b>02</b><span>双击脚本，自动合并成一个完整包并解压出目录</span></li>
+          <li><b>03</b><span>覆盖到原安装位置，双击「启动工作台.bat」，保留 data/ 不删</span></li>
         </ol>
       </div>
     </div>
@@ -168,22 +163,31 @@
   <section class="section dl-more">
     <div class="shell dl-more-grid">
       <div class="release-card">
-        <div class="release-head"><span>当前版本</span><span>2026-12-06</span></div>
+        <div class="release-head"><span>当前版本</span><span>2026-12-11</span></div>
         <div class="release-body">
-          <div class="release-ver"><strong>v3.5.16</strong><span>正式版</span></div>
+          <div class="release-ver"><strong>v3.6.2</strong><span>手动安装版</span></div>
           <dl class="release-list">
-            <div><dt>安装包</dt><dd>约 106 MB · .exe</dd></div>
-            <div><dt>免安装包</dt><dd>约 138 MB · .zip</dd></div>
+            <div><dt>完整包</dt><dd>约 186 MB · .zip</dd></div>
+            <div><dt>增量包</dt><dd>patch-3.6.2.zip</dd></div>
             <div><dt>平台</dt><dd>Windows x64</dd></div>
-            <div><dt>许可</dt><dd>AGPL-3.0-or-later</dd></div>
+            <div><dt>许可</dt><dd>闭源发行</dd></div>
           </dl>
         </div>
-        <p class="release-foot">增量更新只替换程序文件，<code>data</code>、<code>.env</code> 与营地授权不在更新范围内；更新失败自动回滚。</p>
+        <p class="release-foot">3.6.0 起不再随包分发源码；3.5.16 及之前的源码仍按 AGPL-3.0 归档，见 <a href="opensource.html">源码归档</a>。覆盖安装只替换程序文件。</p>
       </div>
 
-      <div class="sponsor">
-        <h2>如果它帮到了你</h2>
-        <p class="fineprint">赞助完全自愿；不赞助也能正常下载和使用。</p>
+      <div class="release-card">
+        <div class="release-head"><span>Gitee 分片</span><span>单附件上限 100 MB</span></div>
+        <div class="release-body">
+          <div class="release-ver"><strong>2 片</strong><span>+ 合并脚本</span></div>
+          <dl class="release-list">
+            <div><dt>分片</dt><dd>.001 / .002</dd></div>
+            <div><dt>脚本</dt><dd>合并并解压-2片.bat</dd></div>
+            <div><dt>顺序</dt><dd>001 → 002 → 003</dd></div>
+            <div><dt>校验</dt><dd>SHA-256 见 Release</dd></div>
+          </dl>
+        </div>
+        <p class="release-foot">分片要全部下齐，少一片合并就会失败；脚本自己按 001 → 003 拼接，不要手动改名。片数随包大小变化，脚本名里的数字就是片数。</p>
       </div>
     </div>
   </section>
@@ -210,7 +214,7 @@
         <a href="product.html">四步链路</a>
         <a href="metrics.html">数据口径</a>
         <a href="privacy.html">数据主权</a>
-        <a href="opensource.html">源码</a>
+        <a href="opensource.html">源码归档</a>
         <a href="download.html">下载</a>
         <a href="changelog.html">更新日志</a>
       </nav>
@@ -218,28 +222,28 @@
         <h2>帮助</h2>
         <a href="guide.html">安装说明</a>
         <a href="guide.html#faq">常见问题</a>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/issues">反馈问题</a>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app">源码仓库</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/issues">反馈问题</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">仓库首页</a>
       </nav>
       <nav class="footer-col" aria-label="支持">
         <h2>支持</h2>
-        <a href="https://github.com/hccccc01333/kpl-scrim-lab-app/blob/main/LICENSE">许可协议</a>
+        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">许可协议</a>
         <a href="download.html">系统要求</a>
         <button class="footer-link-btn" type="button" data-copy="1136567445" data-copied="已复制群号">QQ 群 1136567445</button>
       </nav>
     </div>
     <div class="footer-gh">
       <div class="footer-gh-main">
-        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=3f2914a919" alt="Rainfun 的头像" width="64" height="64">
+        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=51c1681157" alt="Rainfun 的头像" width="64" height="64">
         <div>
           <p class="footer-gh-kicker"><b>Rainfun</b> · 独立开发者</p>
-          <p class="footer-gh-title"><a href="https://github.com/hccccc01333/kpl-scrim-lab-app">源码都在 GitHub 上</a></p>
-          <p class="footer-gh-repo">github.com/hccccc01333/kpl-scrim-lab-app</p>
+          <p class="footer-gh-title"><a href="opensource.html">闭源发行，历史版本源码见归档</a></p>
+          <p class="footer-gh-repo">gitee.com/Rainfun42/kpl-scrim-lab-app</p>
         </div>
       </div>
       <div class="footer-gh-side">
         <p class="footer-gh-meta"><span>Python</span><span>★ 1</span><span>最近提交 2026-11-17</span></p>
-        <a class="btn btn--ghost" href="https://github.com/hccccc01333/kpl-scrim-lab-app">去仓库看看 </a>
+        <a class="btn btn--ghost" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">去仓库看看 </a>
       </div>
     </div>
     <div class="footer-legal">

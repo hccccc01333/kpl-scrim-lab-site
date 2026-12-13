@@ -5,7 +5,43 @@
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html</link>
     <description>每一版改了什么：新增、修复与已知问题。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 14:35:19 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 11:17:52 +0000</lastBuildDate>
+  <item>
+    <title>v3.6.2</title>
+    <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.2</link>
+    <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.2</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+    <description>- 更新通道迁移：代码仓库转为私有，发行版改到只放下载的公开仓库
+- 为什么必须重装：旧版里写死的清单地址指向已私有化的仓库，检查更新会失败；
+- 其余同 3.6.1。</description>
+  </item>
+  <item>
+    <title>v3.6.1</title>
+    <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.1</link>
+    <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.1</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+    <description>- 自动更新就绪：闭源包保留 5 个极小的引导垫片（launcher.py、server.py、updater.py、_kpl_bootstrap.py、version.py，每个 10–14 行），它们只负责加载同名 .pyc，不含任何业务逻辑。有它们，更新器才能在闭源包里启动、应用补丁、完成清装。
+- 修覆盖安装后仍跑旧版：启动器以前只读 version.py 的文本来判断已装版本，闭源包里只有 version.pyc，读不到就返回空，于是「旧进程还在跑就先停掉」那条保护整个失效——用户覆盖安装后双击，看到的还是旧界面。现在两种形态都能读。
+- 修离线补丁不执行：apply_pending_update() 以前只认 updater.py，闭源包只有 updater.pyc，离线补丁分支永远不跑。现在两种都认。
+- 更新时不再误删自己的字节码：清装后的缓存清理会保留本次安装的 .pyc，也不会再扫到 data/backups 里的回滚副本和 runtime/ 缓存。
+- 发布前先跑测试：发布脚本会在上传前执行一遍全量测试，不通过就中止，不带着红灯发版。</description>
+  </item>
+  <item>
+    <title>v3.6.0</title>
+    <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.0</link>
+    <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.0</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+    <description>- 启动公告：软件打开即弹「关于后续维护安排的公告」，写明独立开发、直接支出、停止常态化维护与不再公开源码。公告与版本更新相互独立——改一句话不必发一个版本；已读状态按公告 id 记住，换一条会重新弹；断网时用内置文案，不挡启动。
+- 发布包不再包含源码：服务端 .py 在构建时编译为 .pyc 并删除源码，前端 JS 逐文件压缩（65 个文件 3.34 MB → 2.50 MB），开发文档与测试不进包。构建新增源码泄露检查，命中 .py、密钥、tests/、docs/ 直接中止发布。
+- 选手对比可以选局数：新增「全部 / 近 5 / 近 10 / 近 20 局」，按人取最近 N 局重算（不是只改标题），两边局数差很多时也能放在一起比。
+- 本局归属（临时借号）：单局分析页头新增「本局归属」。选手被禁赛、临时用队友账号打了一局时，只改这一局的归属，数据算到真正上场的人头上；不动账号的日常归属、不动昵称池，别的局完全不受影响。想撤销就选「不指定（按自动匹配）」。
+- 英雄标签不再被更新冲掉：标签的可编辑副本从 resources/（程序目录，更新时整包替换）搬到 data/facts/（用户数据区），resources/ 那份降级为只读基线。更新器同时记住基线指纹，老安装的改动也会在装完后合并回去，新版本新增的英雄自动补进来。
+- 规则设置与单局页的 key 打通：单局对位里的「场均死亡 / 场均击杀 / 场均助攻」以前永远显示「规则未配置」——规则设置里只有「死亡数」，两个 key 没有映射。现在建立别名，「规则未配置」的徽标也成了直达规则设置的链接；同时补上「胜率 / KDA / 分均对英雄输出」三个字段，规则设置里终于配得到。
+- 三档阈值全 0 视为「还没配」：以前勾选生效会把所有数值判成卓越。现在全 0 显示「未配置」占位，也不参与评级，等赛训组自己填。
+- 对方战队建档更快：添加选手时选手 ID 自动带出「战队名·」，点一下补上分路；输入时即时查重；新增备注字段。战队卡新增「建五路」一键按五个分路建档。
+- 单局分析空态排版：图标、标题、操作从横排拉成一条改为竖排居中，按钮统一高度。
+- 自动更新链路修复：仓库根的更新清单停在 3.5.9，两个渠道最后一次发布分别停在 3.5.10 / 3.5.9，导致 3.5.10 之后的版本用户收不到。发布脚本新增「资产校验通过后写回清单」与旧清单备份，发错可一条命令回滚。</description>
+  </item>
   <item>
     <title>v3.5.16</title>
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.5.16</link>
