@@ -113,7 +113,7 @@
       </div>
 
       <h1 class="page-title">每一版，<br>改了什么。</h1>
-      <p class="page-lede">遵循语义化版本。3.6.0 与 3.6.1 是手动安装版：下载完整包覆盖安装，<code>data</code> 与营地授权不会被覆盖；3.7.0 起回到常规更新流程。</p>
+      <p class="page-lede">遵循语义化版本。3.6.0～3.6.2 是手动安装版：按下载页步骤先装到新目录并复制 <code>data/</code>，不要直接覆盖旧目录；3.6.2 装好后恢复常规自动更新。</p>
     </div>
   </section>
 
@@ -124,11 +124,11 @@
     </nav>
     <div class="doc cl-doc">
       <div class="note note--warn">
-        <strong>3.6.0 与 3.6.1 需要手动安装。</strong>下载完整包覆盖到原安装目录即可，<code>data/</code> 原样保留；3.7.0 起回到常规更新流程。下面是每一版的完整记录。
+        <strong>3.6.0～3.6.2 需要手动安装。</strong>按下载页步骤：解压到新文件夹，复制旧目录的整个 <code>data/</code>，再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。3.6.2 装好后恢复常规自动更新。下面是每一版的完整记录。
       </div>
       <div class="note">
         <strong>最新两版速览</strong>
-        <p><b>v3.6.1 · 更新器就绪</b>　闭源包里补回 5 个十来行的引导文件（launcher / server / updater / _kpl_bootstrap / version），只负责加载同名字节码。修掉「覆盖安装后还在跑旧版」：启动器现在从字节码也能读出版本号；离线补丁不再被跳过；清装时不再误删这次的字节码，也不扫 <code>data/backups</code> 与 runtime 缓存。发布脚本上传前先跑全量测试。这一版仍需手动覆盖安装一次。</p>
+        <p><b>v3.6.1 · 更新器就绪</b>　闭源包里补回 5 个十来行的引导文件（launcher / server / updater / _kpl_bootstrap / version），只负责加载同名字节码。修掉「覆盖安装后还在跑旧版」：启动器现在从字节码也能读出版本号；离线补丁不再被跳过；清装时不再误删这次的字节码，也不扫 <code>data/backups</code> 与 runtime 缓存。发布脚本上传前先跑全量测试。这一版仍需手动安装一次（步骤见下载页）。</p>
         <p><b>v3.6.0 · 闭源发行</b>　发布包不再包含源码：服务端 <code>.py</code> 编译为 <code>.pyc</code>，前端脚本压缩 25%，开发文档与测试不进包；构建新增源码泄露检查，命中源码或密钥直接中止发布。启动时弹维护公告。分析侧同时补齐：选手对比可选局数并按人重算、单局页头新增「本局归属」、英雄标签搬到 <code>data/facts/</code> 不再被更新冲掉、规则设置与单局页字段打通。这是需要手动下载的迁移版。</p>
       </div>
 <h2 class="cl-series" id="series-3.6">3.6</h2>
