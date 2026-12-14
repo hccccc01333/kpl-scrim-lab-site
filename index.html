@@ -188,11 +188,11 @@
         </details>
         <details>
           <summary>更新会不会覆盖比赛记录？<span aria-hidden="true">+</span></summary>
-          <p>不会。3.6.0 与 3.6.1 是手动安装版：把完整包覆盖到安装目录即可，<code>data</code>、<code>.env</code> 与营地授权都不在覆盖范围内。</p>
+          <p>不会。安装器只换程序文件，<code>data</code>、<code>.env</code>、营地授权、<code>update_config.json</code> 都不在覆盖范围；3.6.2 的旧英雄标签会自动搬进 <code>data/facts</code>。双击安装，目录选旧版即可。</p>
         </details>
         <details>
           <summary>需要先装 Python 吗？<span aria-hidden="true">+</span></summary>
-          <p>不用。安装包内置<span class="nb">运行时</span>与全部依赖，双击就能跑；只有跑历史版本源码才需要 Python 3.11 / 3.12。</p>
+          <p>不用。安装包内置<span class="nb">运行时</span>与核心依赖，双击就能跑；OCR 不内置，需要时双击「安装OCR组件」补装。只有跑历史版本源码才需要 Python 3.11 / 3.12。</p>
         </details>
       </div>
       <p class="v5-more">更多问题见 <a href="guide.html#faq">安装说明</a></p>

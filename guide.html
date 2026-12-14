@@ -211,8 +211,8 @@
 </ol>
 
 <h2 id="upgrade">以后怎么升级</h2>
-<p><strong>3.6.0 与 3.6.1 是手动安装版。</strong>下载完整包，覆盖到原来的安装目录，重启工作台即可。<code>data</code>、<code>.env</code>、营地授权不在覆盖范围内，对局、选手、规则、英雄标签都会保留；3.7.0 起回到常规更新流程。</p>
-<p>Gitee 的完整包受单附件 100 MB 限制，会切成 <code>.001</code> / <code>.002</code> 两片，另附一个 <code>合并并解压-2片.bat</code>：2 片下载到同一个文件夹，双击脚本就会自动合并并解压；缺一片合并会失败。GitHub 是单文件，直接解压。</p>
+<p><strong>3.6.2 这次双击安装即可。</strong>之前是 zip 解压用的，安装目录选旧版文件夹；之前是 setup 装的，直接下一步。安装器会先把旧 <code>resources/hero_tags.json</code> 搬进 <code>data/facts/hero_tags.json</code>，再换程序文件；<code>data/</code>、规则、营地授权、<code>update_config.json</code> 都不会被覆盖。</p>
+<p>精简包不内置 OCR；已有 OCR 的机器会保留，全新机器需要时双击 <code>安装OCR组件.bat</code>。3.6.3 尚未发布，等赛训组确认 3.6.2 后再发。</p>
 <p>3.6.1 起，完全离线的机器也可以让作者把 <code>patch-版本号.zip</code> 发过来，用「检查更新」里的本地更新包入口装。</p>
 
 <div class="note note--warn">
@@ -295,7 +295,7 @@
       <ol class="guide-fails">
         <li><b>01</b><div><strong>「装完没反应」</strong><p>服务在后台启动，浏览器会自动打开；没弹就手动访问 <code>127.0.0.1:8766</code>。</p></div></li>
         <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
-        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>按下载页步骤做不会：先装到新文件夹，复制整个 <code>data/</code>（规则全在里面），再补旧版 <code>resources/hero_tags.json</code> 与根目录配置；不要直接覆盖旧目录。3.6.3 起自动更新前会先把 <code>data/</code> 备份到 <code>data/backups/</code>。</p></div></li>
+        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>不会。安装器只换程序文件，<code>data/</code> 不在覆盖范围；旧英雄标签会自动搬进 <code>data/facts</code>。双击安装，目录选旧版即可，不需要先备份或复制 <code>data/</code>。</p></div></li>
       </ol>
     </div>
   </section>
