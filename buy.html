@@ -204,7 +204,9 @@
           <button type="button" data-pay-tab="alipay">支付宝</button>
         </div>
         <div class="buy-qr-panel">
-          <img id="payQr" src="assets/wechat-pay.png" alt="微信收款码" width="512" height="512">
+          <a id="payQrLink" href="assets/wechat-pay.png" target="_blank" rel="noopener" aria-label="打开收款码原图">
+            <img id="payQr" src="assets/wechat-pay.png" alt="微信收款码" width="512" height="512">
+          </a>
           <div>
             <div class="buy-note">
               <div class="buy-note-label">备注必须写</div>
@@ -225,11 +227,15 @@
         <p class="buy-sub">授权文件通过微信私聊发，群里只答疑。加个人微信后，把付款截图和下面这段订单信息一起发过来。</p>
         <div class="buy-qr-list">
           <figure class="buy-qr-card">
-            <img src="assets/wechat-personal.jpg" alt="作者个人微信二维码" width="542" height="800">
+            <a href="assets/wechat-personal.jpg" target="_blank" rel="noopener" aria-label="打开个人微信二维码原图">
+              <img src="assets/wechat-personal.jpg" alt="作者个人微信二维码" width="542" height="800">
+            </a>
             <figcaption><b>加我个人微信</b><br>发付款截图、收授权文件<br>长期有效</figcaption>
           </figure>
           <figure class="buy-qr-card">
-            <img src="assets/wechat-group.jpg" alt="王者赛训工具微信群二维码" width="715" height="1000">
+            <a href="assets/wechat-group.jpg" target="_blank" rel="noopener" aria-label="打开微信群二维码原图">
+              <img src="assets/wechat-group.jpg" alt="王者赛训工具微信群二维码" width="715" height="1000">
+            </a>
             <figcaption><b>加微信群</b><br>群二维码 7 天有效；过期加个人微信拉群<br>群里只答疑，授权私聊发</figcaption>
           </figure>
         </div>
@@ -487,6 +493,7 @@
       const tab = button.getAttribute('data-pay-tab');
       $('payQr').src = tab === 'alipay' ? 'assets/alipay-pay.png' : 'assets/wechat-pay.png';
       $('payQr').alt = tab === 'alipay' ? '支付宝收款码' : '微信收款码';
+      $('payQrLink').href = $('payQr').src;
     });
   });
 
