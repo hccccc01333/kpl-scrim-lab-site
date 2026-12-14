@@ -5,7 +5,19 @@
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html</link>
     <description>每一版改了什么：新增、修复与已知问题。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 06:21:42 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:38:32 +0000</lastBuildDate>
+  <item>
+    <title>v3.7.0</title>
+    <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.7.0</link>
+    <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.7.0</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+    <description>- 离线授权：客户收到 .kpllic 或 KPL1... 授权串，在工作台顶部「导入授权」里导入；到期只读 14 天宽限，不删数据。
+- 客户端自动检查：启动时查一次、之后每 30 分钟查一次；没授权/过期显示只读提示，7 天内到期提示续费，提示条里可直接导入新授权。
+- 卖家签发工具：双击 exe 填队名/套餐即可签发，自动写台账；新增「近期到期」列表，可一键复制续费提醒。
+- 3.6.2 迁移保护：旧英雄标签、data/、规则、营地授权、update_config.json 不覆盖；安装器在删除 resources/ 前先搬运旧标签。
+- 备份：升级和清装前自动备份 data/，出问题可从 data/backups 回滚。
+- 不提供试用；学生、青训教学与非商业研究免费申请，签同一张授权票。</description>
+  </item>
   <item>
     <title>v3.6.2</title>
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.2</link>
