@@ -856,31 +856,6 @@
     });
   })();
 
-  /* ---------- 赞助说明 ---------- */
-
-  (function () {
-    var dialog = doc.getElementById('sponsor');
-    var opener = doc.querySelector('[data-sponsor-open]');
-    if (!dialog || typeof dialog.showModal !== 'function') return;
-
-    if (opener) {
-      opener.addEventListener('click', function (event) {
-        event.preventDefault();
-        dialog.showModal();
-        sfx.play('open');
-      });
-    }
-
-    var close = dialog.querySelector('[data-sponsor-close]');
-    if (close) close.addEventListener('click', function () { dialog.close('dismiss'); });
-
-    dialog.addEventListener('click', function (event) {
-      if (event.target === dialog) dialog.close('dismiss');
-    });
-
-    dialog.addEventListener('close', function () { sfx.play('close'); });
-  })();
-
   /* ---------- 首访说明 ---------- */
 
   (function () {
