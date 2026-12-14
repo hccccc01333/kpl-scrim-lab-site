@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>购买授权 — 雨乐王者赛训数据工具</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="雨乐王者赛训数据工具">
+<meta property="og:title" content="购买授权 — 雨乐赛训">
+<meta property="og:description" content="选套餐、填队名、付款备注“队名+套餐”，付款后加微信发截图，收到 .kpllic 授权文件后在工作台导入。">
+<meta property="og:image" content="https://hccccc01333.github.io/kpl-scrim-lab-site/assets/img/v3-hero.png">
+<meta name="theme-color" content="#fafafa">
+<link rel="canonical" href="https://hccccc01333.github.io/kpl-scrim-lab-site/buy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/noto-serif-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=18e1bcd0cd">
+<link rel="stylesheet" href="assets/v6.css?v=18e1bcd0cd">
+<link rel="stylesheet" href="assets/v14.css?v=18e1bcd0cd">
+<link rel="stylesheet" href="assets/v21.css?v=18e1bcd0cd">
+<style>
+  .pg-buy { background: #fafafa; }
+  .buy-hero { padding: 56px 0 26px; }
+  .buy-kicker { margin: 0 0 10px; color: #8a5a10; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .buy-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
+  .buy-hero p { max-width: 760px; margin: 0; color: #4c5651; font-size: 15px; line-height: 1.8; }
+  .buy-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .buy-badge { border: 1px solid #d8ded9; border-radius: 999px; padding: 6px 12px; background: #fff; color: #38443d; font-size: 12px; }
+  .buy-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; padding-bottom: 72px; }
+  .buy-main, .buy-side { min-width: 0; }
+  .buy-card { background: #fff; border: 1px solid #e3e8e4; border-radius: 16px; padding: 22px; box-shadow: 0 8px 30px rgba(24, 38, 30, .05); }
+  .buy-card + .buy-card { margin-top: 18px; }
+  .buy-step { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #68736c; font-size: 12px; letter-spacing: .08em; }
+  .buy-step b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1f5f46; color: #fff; font-size: 11px; }
+  .buy-card h2 { margin: 0 0 6px; font-size: 20px; }
+  .buy-sub { margin: 0 0 16px; color: #66716a; font-size: 13px; line-height: 1.7; }
+  .buy-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .buy-plan { position: relative; display: block; cursor: pointer; }
+  .buy-plan input { position: absolute; opacity: 0; pointer-events: none; }
+  .buy-plan-inner { display: flex; flex-direction: column; gap: 2px; min-height: 104px; border: 1px solid #dbe2dc; border-radius: 12px; padding: 13px 14px; background: #fbfcfb; transition: border-color .16s, box-shadow .16s; }
+  .buy-plan input:checked + .buy-plan-inner { border-color: #1f5f46; box-shadow: 0 0 0 2px rgba(31, 95, 70, .14); background: #f5faf7; }
+  .buy-plan strong { font-size: 24px; line-height: 1.1; color: #16221b; }
+  .buy-plan em { color: #6b766f; font-size: 12px; font-style: normal; }
+  .buy-plan .tag { position: absolute; top: -8px; right: 8px; background: #c9553a; color: #fff; border-radius: 999px; font-size: 10px; padding: 3px 8px; }
+  .buy-fields { display: grid; gap: 12px; margin-top: 16px; }
+  .buy-field label { display: block; margin-bottom: 5px; color: #4d5952; font-size: 12px; }
+  .buy-field input { width: 100%; box-sizing: border-box; border: 1px solid #d5ded7; border-radius: 10px; padding: 11px 12px; background: #fff; color: #16221b; font: inherit; }
+  .buy-field input:focus { outline: none; border-color: #1f5f46; box-shadow: 0 0 0 3px rgba(31, 95, 70, .12); }
+  .buy-note { margin-top: 16px; border: 1px solid #ecc7bd; background: #fff6f3; border-radius: 12px; padding: 14px; }
+  .buy-note-label { color: #a33f2b; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .buy-note strong { display: block; margin: 6px 0 8px; font-size: clamp(20px, 3vw, 28px); color: #8f2f1c; word-break: break-all; }
+  .buy-note small { display: block; color: #7c5147; line-height: 1.6; }
+  .buy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .buy-btn { border: 1px solid #cfd8d1; background: #fff; color: #203027; border-radius: 10px; padding: 10px 16px; font: inherit; cursor: pointer; }
+  .buy-btn.primary { background: #1f5f46; border-color: #1f5f46; color: #fff; }
+  .buy-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .buy-btn.small { padding: 6px 10px; font-size: 12px; }
+  .buy-side { position: sticky; top: 88px; }
+  .buy-summary-list { display: grid; gap: 10px; margin: 14px 0; }
+  .buy-summary-list div { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed #e1e7e2; padding-bottom: 9px; font-size: 13px; }
+  .buy-summary-list dt { color: #68736c; }
+  .buy-summary-list dd { margin: 0; text-align: right; color: #1d2a22; font-weight: 600; }
+  .buy-amount { font-size: 34px; letter-spacing: -.03em; color: #16221b; }
+  .buy-amount em { font-size: 13px; font-style: normal; color: #68736c; font-weight: 400; }
+  .buy-secure { margin: 14px 0 0; color: #6b766f; font-size: 12px; line-height: 1.7; }
+  .buy-free { display: grid; gap: 10px; margin-top: 16px; }
+  .buy-free div { border: 1px solid #e4e9e5; border-radius: 10px; padding: 12px 13px; background: #fbfcfb; }
+  .buy-free b { display: block; margin-bottom: 4px; font-size: 13px; }
+  .buy-free span { color: #647068; font-size: 12px; line-height: 1.65; }
+  .buy-pay, .buy-contact { display: none; }
+  .buy-pay.is-on, .buy-contact.is-on { display: block; }
+  .buy-qr-tabs { display: flex; gap: 8px; margin: 10px 0 14px; }
+  .buy-qr-tabs button { border: 1px solid #d7dfd9; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .buy-qr-tabs button.is-on { background: #1f5f46; border-color: #1f5f46; color: #fff; }
+  .buy-qr-panel { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .buy-qr-panel img { width: 220px; max-width: 100%; border: 1px solid #e1e7e2; border-radius: 12px; background: #fff; }
+  .buy-qr-panel .buy-note { margin: 0; }
+  .buy-qr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+  .buy-qr-card { border: 1px solid #e1e7e2; border-radius: 12px; padding: 12px; background: #fff; text-align: center; }
+  .buy-qr-card img { width: 100%; max-width: 230px; border-radius: 8px; }
+  .buy-qr-card figcaption { margin-top: 8px; color: #3e4a43; font-size: 12px; line-height: 1.6; }
+  .buy-order { width: 100%; box-sizing: border-box; min-height: 112px; margin-top: 10px; border: 1px solid #d6dfd8; border-radius: 10px; padding: 10px 12px; background: #fbfcfb; color: #26332b; font: 12px/1.65 Consolas, monospace; resize: vertical; }
+  .buy-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .buy-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(12px); background: #15251c; color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 80; }
+  .buy-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .buy-faq { margin-top: 26px; }
+  .buy-faq details { border-top: 1px solid #e3e8e4; padding: 12px 0; }
+  .buy-faq summary { cursor: pointer; font-weight: 600; color: #25332b; }
+  .buy-faq p { margin: 8px 0 0; color: #5f6b63; font-size: 13px; line-height: 1.75; }
+  .buy-dialog { width: min(520px, 92vw); border: 0; border-radius: 16px; padding: 0; }
+  .buy-dialog::backdrop { background: rgba(14, 22, 17, .5); }
+  .buy-dialog-box { padding: 22px; }
+  .buy-dialog h2 { margin: 0 0 6px; font-size: 20px; }
+  .buy-dialog p { margin: 0 0 12px; color: #5f6b63; font-size: 13px; line-height: 1.7; }
+  .buy-dialog dl { display: grid; gap: 8px; margin: 0 0 14px; }
+  .buy-dialog dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #e1e7e2; padding-bottom: 8px; font-size: 13px; }
+  .buy-dialog dt { color: #6b766f; }
+  .buy-dialog dd { margin: 0; text-align: right; font-weight: 600; }
+  .buy-confirm { display: flex; gap: 9px; align-items: flex-start; border: 1px solid #ecc7bd; background: #fff6f3; border-radius: 10px; padding: 11px 12px; color: #7c3b2b; font-size: 13px; line-height: 1.6; }
+  .buy-confirm input { margin-top: 3px; }
+  .buy-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  @media (max-width: 940px) {
+    .buy-wrap { grid-template-columns: 1fr; }
+    .buy-side { display: none; }
+    .buy-plans { grid-template-columns: 1fr; }
+    .buy-qr-panel { grid-template-columns: 1fr; }
+    .buy-qr-panel img { margin: 0 auto; }
+    .buy-qr-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="pg-buy">
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="index.html" aria-label="雨乐赛训 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111a16"/><rect x="6" y="13" width="5" height="12" rx="1.5" fill="#9dc4b7"/><rect x="13.5" y="7" width="5" height="18" rx="1.5" fill="#c9553a"/><rect x="21" y="16" width="5" height="9" rx="1.5" fill="#9dc4b7"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">雨乐赛训</span><span class="brand-sub">王者荣耀 · 赛训数据</span></span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="product.html">产品</a>
+      <a href="download.html">下载</a>
+      <a href="buy.html" aria-current="page">购买授权</a>
+      <a href="guide.html">安装说明</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <div class="topbar-cta">
+      <a class="btn btn--primary" href="download.html">下载 Windows 版</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="buy-hero">
+    <div class="shell">
+      <p class="buy-kicker">授权与购买 / LICENSE</p>
+      <h1>选套餐，填队名，<br>付款备注别写错。</h1>
+      <p>免费版只能看和导出已有数据；付费解锁录入、改规则、出报告等写功能。不提供试用，按队授权，不限设备，不联网、不绑机器。到期只读，数据不删。</p>
+      <div class="buy-badges">
+        <span class="buy-badge">¥30 / 队 / 月</span>
+        <span class="buy-badge">季付 ¥80 · 推荐</span>
+        <span class="buy-badge">年付 ¥300</span>
+        <span class="buy-badge">学生 / 青训 / 非商业免费</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell buy-wrap">
+    <div class="buy-main">
+      <section class="buy-card" aria-labelledby="buy-step-1">
+        <div class="buy-step"><b>1</b>选套餐 · 填队名</div>
+        <h2 id="buy-step-1">先告诉我这单是谁的</h2>
+        <p class="buy-sub">队名会写进授权文件，并显示在客户机的授权页；请用赛训组能认出的名字。</p>
+        <div class="buy-plans" role="radiogroup" aria-label="套餐">
+          <label class="buy-plan">
+            <input type="radio" name="plan" value="month">
+            <span class="buy-plan-inner"><em>月付</em><strong>¥30</strong><em>1 个月</em></span>
+          </label>
+          <label class="buy-plan">
+            <input type="radio" name="plan" value="quarter" checked>
+            <span class="buy-plan-inner"><span class="tag">推荐</span><em>季付</em><strong>¥80</strong><em>3 个月</em></span>
+          </label>
+          <label class="buy-plan">
+            <input type="radio" name="plan" value="year">
+            <span class="buy-plan-inner"><em>年付</em><strong>¥300</strong><em>12 个月 · 相当于 10 个月</em></span>
+          </label>
+        </div>
+        <div class="buy-fields">
+          <div class="buy-field">
+            <label for="team">队名（必填）</label>
+            <input id="team" type="text" maxlength="40" autocomplete="organization" placeholder="例如：某某俱乐部一队">
+          </div>
+          <div class="buy-field">
+            <label for="contact">联系人微信 / QQ（选填，方便对账）</label>
+            <input id="contact" type="text" maxlength="60" autocomplete="off" placeholder="例如：微信 abc123">
+          </div>
+        </div>
+        <div class="buy-note">
+          <div class="buy-note-label">付款备注（必须写）</div>
+          <strong id="notePreview">请先填队名</strong>
+          <small>微信/支付宝付款时，把这一整串写进“备注”。不写备注，作者无法对账，会延迟发授权。付款金额也要和套餐一致。</small>
+        </div>
+        <div class="buy-actions">
+          <button class="buy-btn primary" type="button" id="goPay">去付款</button>
+          <button class="buy-btn" type="button" id="copyNote">复制付款备注</button>
+        </div>
+      </section>
+
+      <section class="buy-card buy-pay" id="paySection" aria-labelledby="buy-step-2">
+        <div class="buy-step"><b>2</b>扫码付款</div>
+        <h2 id="buy-step-2">付款前，再看一眼备注</h2>
+        <p class="buy-sub">必须备注 <b id="payNoteInline">队名+季付</b>，金额 <b id="payAmountInline">¥80</b>。付款后点最下面的「我已完成付款」。</p>
+        <div class="buy-qr-tabs" role="tablist" aria-label="收款方式">
+          <button type="button" class="is-on" data-pay-tab="wechat">微信</button>
+          <button type="button" data-pay-tab="alipay">支付宝</button>
+        </div>
+        <div class="buy-qr-panel">
+          <img id="payQr" src="assets/wechat-pay.png" alt="微信收款码" width="512" height="512">
+          <div>
+            <div class="buy-note">
+              <div class="buy-note-label">备注必须写</div>
+              <strong id="payNoteBig">队名+季付</strong>
+              <small>不备注会延迟发授权；不要只写“授权费”。</small>
+            </div>
+            <div class="buy-actions">
+              <button class="buy-btn primary" type="button" id="paidDone">我已完成付款</button>
+              <button class="buy-btn" type="button" id="copyNote2">复制备注</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="buy-card buy-contact" id="contactSection" aria-labelledby="buy-step-3">
+        <div class="buy-step"><b>3</b>加微信 · 发截图 · 收授权</div>
+        <h2 id="buy-step-3">付款后，把截图发给我</h2>
+        <p class="buy-sub">授权文件通过微信私聊发，群里只答疑。加个人微信后，把付款截图和下面这段订单信息一起发过来。</p>
+        <div class="buy-qr-list">
+          <figure class="buy-qr-card">
+            <img src="assets/wechat-personal.jpg" alt="作者个人微信二维码" width="542" height="800">
+            <figcaption><b>加我个人微信</b><br>发付款截图、收授权文件<br>长期有效</figcaption>
+          </figure>
+          <figure class="buy-qr-card">
+            <img src="assets/wechat-group.jpg" alt="王者赛训工具微信群二维码" width="715" height="1000">
+            <figcaption><b>加微信群</b><br>群二维码 7 天有效；过期加个人微信拉群<br>群里只答疑，授权私聊发</figcaption>
+          </figure>
+        </div>
+        <label class="buy-field" for="orderText" style="display:block;margin-top:16px">订单信息（复制后发微信）</label>
+        <textarea class="buy-order" id="orderText" readonly></textarea>
+        <div class="buy-actions">
+          <button class="buy-btn primary" type="button" id="copyOrder">复制订单信息</button>
+          <a class="buy-btn" href="download.html">还没装工作台？先下载</a>
+        </div>
+        <p class="buy-secure">发完截图后，作者会核对备注和金额，然后发 `.kpllic` 授权文件。收到后打开工作台 → 顶部「导入授权」→ 选文件即可。</p>
+      </section>
+
+      <section class="buy-card" aria-labelledby="buy-import">
+        <div class="buy-step"><b>4</b>导入授权</div>
+        <h2 id="buy-import">客户端怎么导入</h2>
+        <ol style="margin:0;padding-left:20px;color:#4e5a53;font-size:13px;line-height:1.9">
+          <li>打开工作台，顶部会出现只读提示条；点「导入授权」。</li>
+          <li>选择作者发来的 `.kpllic` 文件，或粘贴 `KPL1...` 开头的整串授权。</li>
+          <li>看到队名和到期日即生效，页面会刷新；已有数据不会动。</li>
+          <li>到期前 7 天客户端会提示续费；到期后只读 14 天，数据不删。</li>
+        </ol>
+      </section>
+
+      <section class="buy-faq" aria-labelledby="buy-faq">
+        <h2 id="buy-faq" style="font-size:20px;margin:0 0 4px">常见问题</h2>
+        <details><summary>为什么不提供试用？</summary><p>不设试用；免费版可以直接查看和导出已有数据，确认有用再买。学生、青训教学与非商业研究可以免费申请。</p></details>
+        <details><summary>授权会不会绑电脑？到期会删数据吗？</summary><p>不绑机器、不联网验证；一个队授权不限设备。到期只读，已有数据照常看、照常导出，不删数据、不锁启动。</p></details>
+        <details><summary>付款备注写错了怎么办？</summary><p>先别重复付款，直接加个人微信，把付款截图和队名发过来，作者手工核对。</p></details>
+        <details><summary>需要发票怎么办？</summary><p>付款前先加微信说明。个人主体开不了增值税专票，只能开收据或税局代开，税点另算；对公走银行转账。</p></details>
+        <details><summary>微信群二维码过期了？</summary><p>群二维码 7 天有效；过期就加个人微信，作者拉你进群。授权文件始终走私聊。</p></details>
+      </section>
+    </div>
+
+    <aside class="buy-side">
+      <div class="buy-card">
+        <div class="buy-step"><b>订单</b>当前选择</div>
+        <div class="buy-amount" id="sideAmount">¥80 <em>/ 队</em></div>
+        <dl class="buy-summary-list">
+          <div><dt>队名</dt><dd id="sideTeam">未填写</dd></div>
+          <div><dt>套餐</dt><dd id="sidePlan">季付 · 3 个月</dd></div>
+          <div><dt>付款备注</dt><dd id="sideNote" style="color:#a33f2b">队名+季付</dd></div>
+        </dl>
+        <div class="buy-note">
+          <div class="buy-note-label">先看这句</div>
+          <strong style="font-size:18px">付款备注 = 队名 + 套餐</strong>
+          <small>不备注，作者对不上账，授权会延迟。这是整条链路最容易出错的一步。</small>
+        </div>
+        <p class="buy-secure">本页不提交、不上传任何信息；队名只在你手机/电脑上生成付款备注。付款走微信/支付宝个人收款码，钱直接到作者账户。</p>
+      </div>
+      <div class="buy-card">
+        <div class="buy-step"><b>权益</b>免费 vs 付费</div>
+        <div class="buy-free">
+          <div><b>免费：只读</b><span>查看已有对局、规则、报告；导出已有数据。</span></div>
+          <div><b>付费：可写</b><span>录入/采集、改规则、改选手与战队、出报告、装新数据包。</span></div>
+          <div><b>教育免费</b><span>学生、青训教学、非商业研究：加微信说明用途，发同一张授权票。</span></div>
+        </div>
+      </div>
+      <div class="buy-card">
+        <div class="buy-step"><b>联系</b>找不到人？</div>
+        <p class="buy-secure">个人微信：扫上面的二维码<br>微信群：扫上面的群码（7 天有效）<br>QQ 群：1136567445（备份）<br>小红书：私信作者，付款与发授权在微信进行</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<dialog class="buy-dialog" id="payGate">
+  <div class="buy-dialog-box">
+    <h2>付款前最后确认</h2>
+    <p>这一步只检查一件事：<b>付款备注必须写“队名+套餐”</b>。没写备注，作者无法对账，授权会延迟。</p>
+    <dl>
+      <div><dt>队名</dt><dd id="gateTeam">—</dd></div>
+      <div><dt>套餐</dt><dd id="gatePlan">—</dd></div>
+      <div><dt>金额</dt><dd id="gateAmount">—</dd></div>
+      <div><dt>付款备注</dt><dd id="gateNote" style="color:#a33f2b">—</dd></div>
+    </dl>
+    <label class="buy-confirm">
+      <input type="checkbox" id="confirmNote">
+      <span>我确认：付款时会把「<b id="gateNoteInline">队名+套餐</b>」写进备注，金额也一致。</span>
+    </label>
+    <div class="buy-dialog-actions">
+      <button class="buy-btn" type="button" id="cancelPay">取消</button>
+      <button class="buy-btn primary" type="button" id="showPay" disabled>已备注，显示收款码</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="buy-toast" id="buyToast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-legal" style="border:0;padding-top:0">
+      <span>© 2026 雨乐王者赛训数据工具</span>
+      <span><a href="download.html">下载</a> · <a href="guide.html">安装说明</a> · <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">授权说明</a> · <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">Gitee</a></span>
+      <span>与游戏开发商、KPL 及赛事组织方无隶属关系</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const PLANS = {
+    month: { label: '月付', price: 30, months: 1 },
+    quarter: { label: '季付', price: 80, months: 3 },
+    year: { label: '年付', price: 300, months: 12 },
+  };
+  const $ = (id) => document.getElementById(id);
+  const teamInput = $('team');
+  const contactInput = $('contact');
+  const notePreview = $('notePreview');
+  const sideTeam = $('sideTeam');
+  const sidePlan = $('sidePlan');
+  const sideNote = $('sideNote');
+  const sideAmount = $('sideAmount');
+  const payNoteInline = $('payNoteInline');
+  const payAmountInline = $('payAmountInline');
+  const payNoteBig = $('payNoteBig');
+  const gate = $('payGate');
+  const confirmNote = $('confirmNote');
+  const showPay = $('showPay');
+  const paySection = $('paySection');
+  const contactSection = $('contactSection');
+  const orderText = $('orderText');
+  const toast = $('buyToast');
+
+  let payVisible = false;
+
+  function selectedPlan() {
+    const input = document.querySelector('input[name="plan"]:checked');
+    return PLANS[input ? input.value : 'quarter'] || PLANS.quarter;
+  }
+
+  function team() {
+    return String(teamInput.value || '').trim();
+  }
+
+  function noteText() {
+    return (team() || '队名') + '+' + selectedPlan().label;
+  }
+
+  function amountText() {
+    return '¥' + selectedPlan().price;
+  }
+
+  function orderMessage() {
+    return [
+      '队名：' + (team() || '未填写'),
+      '套餐：' + selectedPlan().label + ' · ' + selectedPlan().months + ' 个月',
+      '金额：' + amountText(),
+      '付款备注：' + noteText(),
+      '联系人：' + (String(contactInput.value || '').trim() || '（未填）'),
+      '',
+      '我已付款，请发授权文件。',
+    ].join('\n');
+  }
+
+  function render() {
+    const p = selectedPlan();
+    notePreview.textContent = team() ? noteText() : '请先填队名';
+    sideTeam.textContent = team() || '未填写';
+    sidePlan.textContent = p.label + ' · ' + p.months + ' 个月';
+    sideNote.textContent = noteText();
+    sideAmount.innerHTML = amountText() + ' <em>/ 队</em>';
+    payNoteInline.textContent = noteText();
+    payAmountInline.textContent = amountText();
+    payNoteBig.textContent = noteText();
+    orderText.value = orderMessage();
+    $('gateTeam').textContent = team() || '—';
+    $('gatePlan').textContent = p.label + ' · ' + p.months + ' 个月';
+    $('gateAmount').textContent = amountText();
+    $('gateNote').textContent = noteText();
+    $('gateNoteInline').textContent = noteText();
+  }
+
+  function resetFlow() {
+    payVisible = false;
+    paySection.classList.remove('is-on');
+    contactSection.classList.remove('is-on');
+    confirmNote.checked = false;
+    showPay.disabled = true;
+    render();
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('is-on');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toast.classList.remove('is-on'), 1800);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('已复制');
+    } catch (err) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); showToast('已复制'); }
+      catch (e) { showToast('复制失败，请手动选中'); }
+      finally { area.remove(); }
+    }
+  }
+
+  document.querySelectorAll('input[name="plan"]').forEach((input) => {
+    input.addEventListener('change', resetFlow);
+  });
+  teamInput.addEventListener('input', resetFlow);
+  contactInput.addEventListener('input', render);
+
+  $('goPay').addEventListener('click', () => {
+    if (!team()) {
+      showToast('先填队名，付款备注要用');
+      teamInput.focus();
+      return;
+    }
+    render();
+    confirmNote.checked = false;
+    showPay.disabled = true;
+    if (typeof gate.showModal === 'function') gate.showModal();
+    else gate.setAttribute('open', 'open');
+  });
+
+  confirmNote.addEventListener('change', () => {
+    showPay.disabled = !confirmNote.checked;
+  });
+  $('cancelPay').addEventListener('click', () => gate.close());
+  showPay.addEventListener('click', () => {
+    payVisible = true;
+    gate.close();
+    paySection.classList.add('is-on');
+    paySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('已显示收款码；付款备注别漏');
+  });
+
+  $('paidDone').addEventListener('click', () => {
+    contactSection.classList.add('is-on');
+    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    orderText.value = orderMessage();
+    showToast('下一步：加微信，发付款截图和订单信息');
+  });
+
+  $('copyNote').addEventListener('click', () => {
+    if (!team()) { showToast('先填队名'); teamInput.focus(); return; }
+    copyText(noteText());
+  });
+  $('copyNote2').addEventListener('click', () => copyText(noteText()));
+  $('copyOrder').addEventListener('click', () => copyText(orderText.value || orderMessage()));
+
+  document.querySelectorAll('[data-pay-tab]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-pay-tab]').forEach((b) => b.classList.toggle('is-on', b === button));
+      const tab = button.getAttribute('data-pay-tab');
+      $('payQr').src = tab === 'alipay' ? 'assets/alipay-pay.png' : 'assets/wechat-pay.png';
+      $('payQr').alt = tab === 'alipay' ? '支付宝收款码' : '微信收款码';
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
