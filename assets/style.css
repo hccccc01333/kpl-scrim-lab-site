@@ -484,11 +484,13 @@ dd {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 13px;
+  padding: 0 10px;
   border-radius: var(--r-s);
   font-size: 0.9375rem;
   font-weight: 400;
   color: var(--muted);
+  white-space: nowrap;
+  flex: none;
   transition: color var(--dur) var(--ease),
     background-color var(--dur) var(--ease);
 }
@@ -2136,33 +2138,6 @@ dd {
   white-space: nowrap;
 }
 
-.sponsor {
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-l);
-}
-
-.sponsor h2 {
-  font-size: 1.125rem;
-  margin-bottom: 8px;
-}
-
-.sponsor p {
-  font-size: 0.8125rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.sponsor .arrow-link {
-  margin-top: 4px;
-  font-size: 0.875rem;
-}
-
-.sponsor .fineprint {
-  margin-top: 4px;
-  color: var(--faint);
-}
 
 /* ---------- 下载页 ---------- */
 
@@ -2341,9 +2316,6 @@ dd {
   align-items: start;
 }
 
-.dl-more .sponsor {
-  margin-top: 0;
-}
 
 @media (max-width: 900px) {
   .dl-cards {
@@ -3409,125 +3381,6 @@ dd {
   color: var(--celadon-deep);
 }
 
-/* ---------- 赞助说明 ---------- */
-
-.welcome.sponsor {
-  width: min(92vw, 660px);
-  max-height: min(94dvh, 780px);
-}
-
-.sponsor-kicker {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  color: var(--faint);
-}
-
-.sponsor-lead {
-  max-width: 34em;
-  margin-bottom: 22px;
-  font-size: 0.875rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.sponsor-ways {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.sponsor-way {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  text-align: center;
-}
-
-.sponsor-way img {
-  width: min(100%, 190px);
-  height: auto;
-  border: 1px solid var(--line-soft);
-  background: var(--surface);
-}
-
-.sponsor-way--alt {
-  justify-content: center;
-  gap: 10px;
-  background: var(--surface);
-}
-
-.sponsor-way-no {
-  align-self: flex-start;
-  font-family: var(--mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  color: var(--faint);
-}
-
-.sponsor-mark {
-  width: 40px;
-  height: 40px;
-  color: var(--ink);
-}
-
-.sponsor-star {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.sponsor-way-note {
-  font-size: 0.6875rem;
-  color: var(--faint);
-}
-
-.sponsor-way .btn {
-  width: 100%;
-  margin-top: auto;
-}
-
-.sponsor-way--alt .btn {
-  margin-top: 6px;
-}
-
-.sponsor-note {
-  margin: 18px 0 14px;
-  font-size: 0.75rem;
-  color: var(--faint);
-}
-
-@media (max-width: 640px) {
-  .sponsor-ways {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  /* 在手机上扫自己屏幕上的码没有意义：隐藏二维码，只留按钮 */
-  .sponsor-way img,
-  .sponsor-way-note--qr {
-    display: none;
-  }
-
-  .sponsor-way {
-    align-items: stretch;
-    padding: 14px 16px;
-    text-align: left;
-  }
-
-  .sponsor-way .btn {
-    margin-top: 4px;
-  }
-
-  /* 手机上右上角的关闭按钮已经够用 */
-  .sponsor form {
-    display: none;
-  }
-}
 
 /* ---------- 首访说明 ---------- */
 
@@ -3733,6 +3586,16 @@ dd {
 
   .footer-col:last-child {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 1260px) {
+  .topnav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
   }
 }
 
@@ -4987,13 +4850,6 @@ dd {
   }
 }
 
-/* ---------- 下载旁：请作者喝咖啡 ---------- */
-
-.btn--sponsor svg {
-  width: 17px;
-  height: 17px;
-  color: #ecab93;
-}
 
 .dl-support-line {
   margin-top: 16px;
@@ -5214,7 +5070,6 @@ dd {
   .hero-note,
   .gh-cta,
   .dev-links,
-  .sponsor,
   .welcome,
   .cta-side,
   .dl-cards,
@@ -5818,20 +5673,6 @@ dd {
   min-width: 260px;
 }
 
-.v5-sponsor {
-  display: block;
-  margin-top: 18px;
-  text-align: center;
-  font-size: 0.875rem;
-  color: rgba(252, 249, 242, 0.72);
-  border-bottom: 1px solid rgba(252, 249, 242, 0.3);
-  padding-bottom: 4px;
-}
-
-.v5-sponsor:hover {
-  color: var(--surface);
-  border-color: var(--surface);
-}
 
 .v5-fine {
   margin-top: 22px !important;

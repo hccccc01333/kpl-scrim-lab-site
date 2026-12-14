@@ -138,7 +138,7 @@ h3, h4 {
 
 /* 眉题与序号：小、重、疏，用色彩点一下 */
 .v5-eyebrow, .v5-kicker, .hero-kicker, .sec-index,
-.sponsor-kicker, .footer-gh-kicker, .doc-toc-title {
+.footer-gh-kicker, .doc-toc-title {
   font-family: var(--sans) !important;
   font-size: var(--fs-micro) !important;
   font-weight: 600 !important;
@@ -279,8 +279,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .v5-cta-inner p { color: #b8bdb4; }
 .v5-cta .btn--light { background: var(--surface); color: var(--ink); border-color: var(--surface); }
 .v5-cta .btn--light:hover { background: var(--accent-soft); color: #fff; border-color: var(--accent-soft); }
-.v5-sponsor { color: var(--accent-on-dark); font-weight: 600; }
-.v5-sponsor:hover { color: #9ec6bd; }
+
 .v5-fine { color: #8f958b !important; font-size: var(--fs-micro); }
 
 /* --------------------------------------------------------------------------

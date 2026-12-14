@@ -135,7 +135,7 @@ h3, h4 {
 }
 
 .hero-kicker, .sec-index, .v5-kicker, .v5-eyebrow,
-.sponsor-kicker, .footer-col h2, .doc-toc-title {
+.footer-col h2, .doc-toc-title {
   font-family: var(--sans) !important;
   font-size: var(--fs-micro) !important;
   font-weight: 700 !important;
@@ -206,7 +206,7 @@ code {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-2) !important;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem;
   border-radius: var(--r-s);
 }
 

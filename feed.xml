@@ -5,7 +5,7 @@
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html</link>
     <description>每一版改了什么：新增、修复与已知问题。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 05:51:40 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 06:21:42 +0000</lastBuildDate>
   <item>
     <title>v3.6.2</title>
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.6.2</link>
@@ -48,7 +48,6 @@
     <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.5.16</guid>
     <pubDate>Sun, 06 Dec 2026 00:00:00 +0800</pubDate>
     <description>- 新增上手引导页：工作台最前面多了一页「上手引导」，四步讲清从采集到 BP 的流程，附三条使用原则与常见问题。第一次打开时默认落在这里，看过之后从根地址进来直接回总览，不再重复挡路。
-- 赞助入口放到明处：赞助内容原本埋在「文档 → 关于作者」两层里没人翻得到。现在首屏就有入口——引导页顶部一条金色横幅、正下方一张带两张收款码的卡片，另加 README 一段。全部自愿，金额随意，不需要注册任何账号，不影响任何功能。
 - 换线局标出来了：营地面板记的是这一局的实际站位，和选手卡的主位置不一致时标「换线」，悬停能看主位置。之前「对抗路 卢雅那」这种会让人以为系统配错人。
 - 英雄关系环的克制关系回来了：lane_matchups.json 曾被一次抓取失败重写成空壳（1798 条变 0），「克制谁 / 被谁克制」全空只剩搭档。现在抓到 0 条时不覆盖旧文件，读不到时回落到内置份，并已恢复数据。
 - 修三处版面挤压：跨场分析三段页签的图标和标题叠在一起（网格少一列）；「目标各在第几手被 Ban」的两行被 text-box: trim-both 压成一行；侧栏底部两项图标错位 25px。
@@ -706,7 +705,7 @@
 - 排版：宋体只负责 h1/h2/引文/页脚字标（500 字重），正文 16px、最小标签 12px，字号与间距改用
 - 首页重构：首屏一个焦点（产品窗口 + 图注 + 本机说明）；下方依次为适用范围条、能力台账（2×2）、
 - 移动端：新增原生 &amp;lt;dialog&amp;gt; 导航（Esc / 点遮罩关闭、焦点返回）；修掉 360px 下标题断行与
-- 下载页：改成「下载主操作 + 版本发布卡 + 赞助小卡」，主按钮不再是页面里第二大的东西。
+- 下载页：改成「下载主操作 + 版本发布卡」，主按钮不再是页面里第二大的东西。
 - 字体：新增 scripts/build_website_fonts.py，从 Noto Serif SC Medium 生成站点用字子集（693 字形，
 - 语义涨跌色：修掉 bp-lab.css 里全局 .is-down { color: var(--bpl-red) !important }。
 - 12px 字号下限：首页、采集、对局、战队、选手、英雄、BP、交叉分析、数据来源逐页收口；
