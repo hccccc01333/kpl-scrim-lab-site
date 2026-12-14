@@ -211,7 +211,7 @@
             <div class="buy-note">
               <div class="buy-note-label">备注必须写</div>
               <strong id="payNoteBig">队名+季付</strong>
-              <small>不备注会延迟发授权；不要只写“授权费”。</small>
+              <small>不备注会延迟发授权；不要只写“授权费”。如果微信付款页没有备注栏，付款后把订单信息发微信，作者按截图+队名对账。</small>
             </div>
             <div class="buy-actions">
               <button class="buy-btn primary" type="button" id="paidDone">我已完成付款</button>
@@ -263,6 +263,7 @@
         <h2 id="buy-faq" style="font-size:20px;margin:0 0 4px">常见问题</h2>
         <details><summary>为什么不提供试用？</summary><p>不设试用；免费版可以直接查看和导出已有数据，确认有用再买。学生、青训教学与非商业研究可以免费申请。</p></details>
         <details><summary>授权会不会绑电脑？到期会删数据吗？</summary><p>不绑机器、不联网验证；一个队授权不限设备。到期只读，已有数据照常看、照常导出，不删数据、不锁启动。</p></details>
+        <details><summary>微信付款页没有备注栏怎么办？</summary><p>微信赞赏码可能没有备注栏。付款后把付款截图和上面那段订单信息一起发个人微信，作者按金额、队名和截图人工对账；支付宝付款通常可以直接写备注。</p></details>
         <details><summary>付款备注写错了怎么办？</summary><p>先别重复付款，直接加个人微信，把付款截图和队名发过来，作者手工核对。</p></details>
         <details><summary>需要发票怎么办？</summary><p>付款前先加微信说明。个人主体开不了增值税专票，只能开收据或税局代开，税点另算；对公走银行转账。</p></details>
         <details><summary>微信群二维码过期了？</summary><p>群二维码 7 天有效；过期就加个人微信，作者拉你进群。授权文件始终走私聊。</p></details>
@@ -313,7 +314,7 @@
     </dl>
     <label class="buy-confirm">
       <input type="checkbox" id="confirmNote">
-      <span>我确认：付款时会把「<b id="gateNoteInline">队名+套餐</b>」写进备注，金额也一致。</span>
+      <span>我确认：付款时会把「<b id="gateNoteInline">队名+套餐</b>」写进备注；如果微信付款页没有备注栏，我会把订单信息发给作者。</span>
     </label>
     <div class="buy-dialog-actions">
       <button class="buy-btn" type="button" id="cancelPay">取消</button>
