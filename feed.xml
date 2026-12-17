@@ -5,18 +5,19 @@
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html</link>
     <description>每一版改了什么：新增、修复与已知问题。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 05:11:06 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:46:18 +0000</lastBuildDate>
   <item>
     <title>v3.7.0</title>
     <link>https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.7.0</link>
     <guid isPermaLink="true">https://hccccc01333.github.io/kpl-scrim-lab-site/changelog.html#v3.7.0</guid>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
-    <description>- 离线授权：客户收到 .kpllic 或 KPL1... 授权串，在工作台顶部「导入授权」里导入；到期只读 14 天宽限，不删数据。
-- 客户端自动检查：启动时查一次、之后每 30 分钟查一次；没授权/过期显示只读提示，7 天内到期提示续费，提示条里可直接导入新授权。
-- 卖家签发工具：双击 exe 填队名/套餐即可签发，自动写台账；新增「近期到期」列表，可一键复制续费提醒。
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+    <description>- 软件内购买页：未授权时，从顶部「购买授权」或导入弹窗里的入口购买：填队名、核对金额和付款备注、扫微信/支付宝收款码；付款后加作者微信发截图，核对后发 .kpllic。不提供免费授权，学生/青训/非商业也不免费。
+- 永久买断授权：离线 .kpllic 票据，不联网校验、不绑机器、不限设备；导入成功显示「永久有效」，不会到期、不需要续费；未授权只读时不删数据、不锁启动。
+- 自动找授权文件：首次打开未授权时自动弹出导入向导，在下载/桌面/微信目录找 .kpllic；也支持拖入、选择文件和粘贴授权串。
+- 卖家签发工具：双击 exe 填队名即可签发永久授权，自动写台账；台账与授权文件都在项目外。
 - 3.6.2 迁移保护：旧英雄标签、data/、规则、营地授权、update_config.json 不覆盖；安装器在删除 resources/ 前先搬运旧标签。
 - 备份：升级和清装前自动备份 data/，出问题可从 data/backups 回滚。
-- 不提供试用；学生、青训教学与非商业研究免费申请，签同一张授权票。</description>
+- 不提供试用；3.6.22 为最后一个免费版本，按当时公布的 AGPL-3.0 继续使用。</description>
   </item>
   <item>
     <title>v3.6.2</title>

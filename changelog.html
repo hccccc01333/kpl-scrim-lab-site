@@ -132,15 +132,16 @@
         <p><b>v3.6.0 · 闭源发行</b>　发布包不再包含源码：服务端 <code>.py</code> 编译为 <code>.pyc</code>，前端脚本压缩 25%，开发文档与测试不进包；构建新增源码泄露检查，命中源码或密钥直接中止发布。启动时弹维护公告。分析侧同时补齐：选手对比可选局数并按人重算、单局页头新增「本局归属」、英雄标签搬到 <code>data/facts/</code> 不再被更新冲掉、规则设置与单局页字段打通。这是需要手动下载的迁移版。</p>
       </div>
 <h2 class="cl-series" id="series-3.7">3.7</h2>
-<section class='cl-version' id='v3.7.0'><div class='cl-head'><h2>v3.7.0</h2><span class='cl-date'>2026-12-14</span></div>
+<section class='cl-version' id='v3.7.0'><div class='cl-head'><h2>v3.7.0</h2><span class='cl-date'>2026-12-17</span></div>
 <h3>更新摘要</h3>
 <ul>
-<li><strong>离线授权</strong>：客户收到 <code>.kpllic</code> 或 <code>KPL1...</code> 授权串，在工作台顶部「导入授权」里导入；到期只读 14 天宽限，不删数据。</li>
-<li><strong>客户端自动检查</strong>：启动时查一次、之后每 30 分钟查一次；没授权/过期显示只读提示，7 天内到期提示续费，提示条里可直接导入新授权。</li>
-<li><strong>卖家签发工具</strong>：双击 exe 填队名/套餐即可签发，自动写台账；新增「近期到期」列表，可一键复制续费提醒。</li>
+<li><strong>软件内购买页</strong>：未授权时，从顶部「购买授权」或导入弹窗里的入口购买：填队名、核对金额和付款备注、扫微信/支付宝收款码；付款后加作者微信发截图，核对后发 <code>.kpllic</code>。不提供免费授权，学生/青训/非商业也不免费。</li>
+<li><strong>永久买断授权</strong>：离线 <code>.kpllic</code> 票据，不联网校验、不绑机器、不限设备；导入成功显示「永久有效」，不会到期、不需要续费；未授权只读时不删数据、不锁启动。</li>
+<li><strong>自动找授权文件</strong>：首次打开未授权时自动弹出导入向导，在下载/桌面/微信目录找 <code>.kpllic</code>；也支持拖入、选择文件和粘贴授权串。</li>
+<li><strong>卖家签发工具</strong>：双击 exe 填队名即可签发永久授权，自动写台账；台账与授权文件都在项目外。</li>
 <li><strong>3.6.2 迁移保护</strong>：旧英雄标签、<code>data/</code>、规则、营地授权、<code>update_config.json</code> 不覆盖；安装器在删除 <code>resources/</code> 前先搬运旧标签。</li>
 <li><strong>备份</strong>：升级和清装前自动备份 <code>data/</code>，出问题可从 <code>data/backups</code> 回滚。</li>
-<li>不提供试用；学生、青训教学与非商业研究免费申请，签同一张授权票。</li>
+<li>不提供试用；3.6.22 为最后一个免费版本，按当时公布的 AGPL-3.0 继续使用。</li>
 </ul>
 </section>
 <h2 class="cl-series" id="series-3.6">3.6</h2>
