@@ -20,13 +20,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/noto-serif-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v6.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v14.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v21.css?v=d167f59efd">
+<link rel="stylesheet" href="assets/style.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v6.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v14.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v21.css?v=1f76bb513b">
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/site.js?v=d167f59efd" defer></script>
-<link rel="alternate" type="application/rss+xml" title="雨乐王者赛训数据工具 · 更新日志" href="feed.xml">
+<script src="assets/site.js?v=1f76bb513b" defer></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -44,7 +43,7 @@
       "name": "需要先装 Python 或者配置环境吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不需要。安装包和免安装包都内置了 Python 运行时与依赖，解压或安装后直接双击即可。源码运行才需要 Python 3.11 / 3.12（3.13 暂不支持）。"
+        "text": "不需要。安装包已内置运行时与依赖，下载后双击就能用。"
       }
     },
     {
@@ -60,7 +59,7 @@
       "name": "更新会覆盖我的比赛数据吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 data/（对局、选手、规则中心全部规则）复制过去，再补旧版 resources/hero_tags.json 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 data/。3.6.3 起，自动更新前还会先把 data/ 打包到 data/backups/。"
+        "text": "不会。安装与更新只替换程序文件，data/、规则和配置都会保留；卸载程序也不会删除 data/。"
       }
     },
     {
@@ -68,15 +67,7 @@
       "name": "安装时 Windows 提示「未知发布者」怎么办？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "项目没有购买代码签名证书。点「更多信息 → 仍要运行」即可，或右键安装包 → 属性 → 勾选「解除锁定」。经微信、U 盘传过去的文件通常不会触发提示。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "收费吗？俱乐部用需要授权吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "3.6.22 及以前按当时公布的授权使用（3.6.22 是最后一个免费版本）。3.7.0 起改为按队买断：¥149 / 队，一次付费、永久使用，后续 3.x 更新免费提供（不承诺更新频率）；不提供免费授权或试用。未授权时只读：已有数据照常看、照常导出。购买页在软件里（官网不提供支付入口）：未授权时点「购买授权」，填队名、核对金额和备注、扫码付款，然后加作者微信发付款截图和订单信息；付款备注忘了写也不影响，按截图和订单核对，不要重复付款；收到 `.kpllic` 后在工作台顶部「导入授权」导入。详见 授权说明。"
+        "text": "项目没有使用代码签名证书。点「更多信息 → 仍要运行」即可，或右键安装包 → 属性 → 勾选「解除锁定」。"
       }
     }
   ]
@@ -102,9 +93,7 @@
       <a href="product.html">产品</a>
       <a href="metrics.html">数据口径</a>
       <a href="privacy.html">数据主权</a>
-      <a href="opensource.html">源码归档</a>
       <a href="guide.html" aria-current="page">安装说明</a>
-      <a href="changelog.html">更新日志</a>
     </nav>
     <div class="topbar-cta">
       <a class="btn btn--primary" href="download.html">下载 Windows 版</a>
@@ -128,9 +117,7 @@
       <a href="product.html">产品<span>02</span></a>
       <a href="metrics.html">数据口径<span>03</span></a>
       <a href="privacy.html">数据主权<span>04</span></a>
-      <a href="opensource.html">源码归档<span>04</span></a>
       <a href="guide.html">安装说明<span>05</span></a>
-      <a href="changelog.html">更新日志<span>06</span></a>
     </nav>
     <div>
       <a class="btn btn--primary btn--block" href="download.html">下载 Windows 版</a>
@@ -144,14 +131,14 @@
     <div class="shell">
       <div class="hero-masthead">
         <p class="hero-kicker"><i aria-hidden="true"></i>安装与升级</p>
-        <p class="hero-edition">v3.6.22　2026-12-16</p>
+        <p class="hero-edition">v3.7.0　2026-12-17</p>
       </div>
 
       <h1 class="page-title">装好一次，<br>之后不用再折腾。</h1>
-      <p class="page-lede">Windows 10 / 11，全程约 5 分钟。安装包和免安装包都内置 Python 运行时与依赖，不需要另外装环境。</p>
+      <p class="page-lede">Windows 10 / 11，下载后双击安装即可。安装包已内置运行时与依赖，不需要另外装环境。</p>
 
       <ol class="steps-strip">
-        <li><span>01</span><b>下载</b><em>安装版 106 MB / 免安装 138 MB</em></li>
+        <li><span>01</span><b>下载</b><em>Windows 安装包</em></li>
         <li><span>02</span><b>双击</b><em>不需要管理员权限，不弹 UAC</em></li>
         <li><span>03</span><b>打开</b><em>浏览器自动打开 127.0.0.1:8766</em></li>
       </ol>
@@ -161,44 +148,28 @@
   <div class="shell doc-layout">
     <nav class="doc-toc" aria-label="本页目录">
       <p class="doc-toc-title">本页</p>
-      <a href="#install" data-spy="install">两种装法</a>
+      <a href="#install" data-spy="install">下载与安装</a>
       <a href="#first-run" data-spy="first-run">第一次启动</a>
       <a href="#upgrade" data-spy="upgrade">以后怎么升级</a>
-      <a href="#files" data-spy="files">目录里的文件</a>
       <a href="#data" data-spy="data">数据与备份</a>
       <a href="#faq" data-spy="faq">常见问题</a>
     </nav>
 
     <div class="doc">
-<h2 id="install">两种装法，选一个</h2>
-<div class="table-scroll" role="region" aria-label="两种安装方式对比" tabindex="0">
-  <table class="doc-table doc-table--split">
-    <tr><th>方式</th><th>适合</th><th>怎么用</th></tr>
-    <tr>
-      <td><strong>安装包</strong>（推荐）</td>
-      <td>日常使用、给教练组部署</td>
-      <td>双击 <code>KPL-Scrim-Lab-3.6.22-setup.exe</code>，按提示装到当前用户目录（不需要管理员权限）</td>
-    </tr>
-    <tr>
-      <td><strong>免安装包</strong></td>
-      <td>不想写注册表、放 U 盘带走</td>
-      <td>解压 <code>KPL-Scrim-Lab-3.6.22-full.zip</code> 到固定目录，双击 <code>启动工作台.bat</code></td>
-    </tr>
-  </table>
-</div>
+<h2 id="install">下载与安装</h2>
+<p>在<a href="download.html">下载页</a>下载 Windows 安装包，双击 <code>KPL-Scrim-Lab-3.7.0-setup.exe</code>，按提示完成安装即可。安装包已内置运行时和依赖，不需要管理员权限。</p>
 
 <h2 id="first-run">装完第一次启动</h2>
 <ol class="steps">
   <li>
     <h3>启动</h3>
-    <p>安装版双击桌面「雨乐赛训」；免安装版双击 <code>启动工作台.bat</code>。</p>
+    <p>双击桌面「雨乐赛训」。</p>
     <p>服务在后台启动，就绪后自动打开浏览器，地址是 <code>127.0.0.1:8766</code>。没有控制台窗口，也不会因为关掉浏览器而停止。</p>
     <p>第一次打开如果还没有对局，首屏会给三条路：<strong>扫码采集</strong>（推荐）、<strong>看一场示例</strong>、<strong>导入表格 / 截图</strong>；选一条就能开始，不需要先看懂所有页面。</p>
-    <p>如果之前用的是免安装版，首页会自动发现旧数据目录，显示局数与更新时间，点「搬到这台电脑」就把整个库搬过来（回放与录屏可选）。旧目录不会被改动，当前库已有对局时不会执行。</p>
   </li>
   <li>
     <h3>绑定营地（只用截图和表格可以跳过）</h3>
-    <p>进「采集通道」→「营地自动同步」→ 用打过训练赛的教练微信扫码授权。授权凭证存在 <code>data/camp_auth.json</code>，等同于账号登录态，不要外传。</p>
+    <p>进「采集通道」→「营地自动同步」→ 用打过训练赛的教练账号扫码登录。登录凭证存在 <code>data/camp_auth.json</code>，等同于账号登录态，不要外传。</p>
   </li>
   <li>
     <h3>加入选手</h3>
@@ -211,31 +182,16 @@
 </ol>
 
 <h2 id="upgrade">以后怎么升级</h2>
-<p><strong>3.6.22 这次双击安装即可。</strong>之前是 zip 解压用的，安装目录选旧版文件夹；之前是 setup 装的，直接下一步。安装器会先把旧 <code>resources/hero_tags.json</code> 搬进 <code>data/facts/hero_tags.json</code>，再换程序文件；<code>data/</code>、规则、营地授权、<code>update_config.json</code> 都不会被覆盖。</p>
-<p>精简包不内置 OCR；已有 OCR 的机器会保留，全新机器需要时双击 <code>安装OCR组件.bat</code>。3.6.22 已发布，补回英雄头像资源；3.6.2 / 3.6.21 客户端会自动更新。</p>
-<p>3.6.1 起，完全离线的机器也可以让作者把 <code>patch-版本号.zip</code> 发过来，用「检查更新」里的本地更新包入口装。</p>
+<p>下载新版安装包，按提示覆盖安装即可。安装器只替换程序文件，<code>data/</code>、规则和配置都会保留；升级前建议备份 <code>data/</code>。</p>
 
 <div class="note note--warn">
   <strong>Windows 提示「未知发布者」？</strong>
-  项目没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 勾选「解除锁定」再双击。
-  经微信、U 盘传过去的文件通常不会触发这个提示。安装器不申请管理员权限，不会弹 UAC。
+  项目没有使用代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 勾选「解除锁定」再双击。
+  经网络传输或 U 盘拷贝的文件通常不会触发这个提示。安装器不申请管理员权限，不会弹 UAC。
 </div>
-
-<h2 id="files">目录里的文件</h2>
-<div class="table-scroll" role="region" aria-label="目录文件说明" tabindex="0">
-  <table class="doc-table">
-    <tr><th>文件</th><th>用途</th></tr>
-    <tr><td><code>启动工作台.bat</code></td><td>无窗口启动本地服务，就绪后打开浏览器</td></tr>
-    <tr><td><code>停止工作台.bat</code></td><td>平滑停止后台服务</td></tr>
-    <tr><td><code>检查更新.bat</code></td><td>手动检查版本与更新说明（离线可选本地 patch 包）</td></tr>
-    <tr><td><code>安装OCR组件.bat</code></td><td>安装可选 OCR 组件，提升截图 / 录屏识别准确率</td></tr>
-    <tr><td><code>部署说明.txt</code></td><td>面向教练组的操作手册</td></tr>
-  </table>
-</div>
-<p style="margin-top:14px">3.5.16 及之前从源码运行的用户（见 <a href="opensource.html">源码归档</a>）额外需要 <code>安装依赖.bat</code> 与 <code>更新代码.bat</code>；免安装包用户用不到。</p>
 
 <h2 id="data">数据、备份与迁移</h2>
-<p>所有数据保存在安装目录的 <code>data</code> 文件夹：数据库、比赛记录、导入文件、授权、备份都在里面。</p>
+<p>所有数据保存在安装目录的 <code>data</code> 文件夹：数据库、比赛记录、导入文件、备份都在里面。</p>
 <ol class="steps">
   <li>
     <h3>备份</h3>
@@ -253,7 +209,7 @@
 
 <div class="note">
   <strong>出了问题先看日志。</strong>安装版开始菜单里有「打开日志目录」，<code>launcher.log</code> 记录启动过程，
-  <code>server.log</code> 记录服务输出。把这两个文件发出来，比描述「打不开」有用得多；也可以进 QQ 群 <b>1136567445</b> 直接问。
+  <code>server.log</code> 记录服务输出。把这两个文件发出来，比描述「打不开」有用得多。
 </div>
 
 <h2 id="faq">常见问题</h2>
@@ -264,7 +220,7 @@
   </details>
   <details>
     <summary>需要先装 Python 或者配置环境吗？</summary>
-    <p>不需要。安装包和免安装包都内置了 Python 运行时与依赖，解压或安装后直接双击即可。源码运行才需要 Python 3.11 / 3.12（3.13 暂不支持）。</p>
+    <p>不需要。安装包已内置运行时与依赖，下载后双击就能用。</p>
   </details>
   <details>
     <summary>支持 macOS、平板或手机吗？</summary>
@@ -272,15 +228,11 @@
   </details>
   <details>
     <summary>更新会覆盖我的比赛数据吗？</summary>
-    <p>按下载页步骤做不会：先解压到新文件夹，把旧目录的整个 <code>data/</code>（对局、选手、规则中心全部规则）复制过去，再补旧版 <code>resources/hero_tags.json</code> 和根目录配置文件；验证通过后再处理旧目录。不要直接覆盖旧目录。卸载程序也不会删除 <code>data/</code>。3.6.3 起，自动更新前还会先把 <code>data/</code> 打包到 <code>data/backups/</code>。</p>
+    <p>不会。安装与更新只替换程序文件，<code>data/</code>、规则和配置都会保留；卸载程序也不会删除 <code>data/</code>。</p>
   </details>
   <details>
     <summary>安装时 Windows 提示「未知发布者」怎么办？</summary>
-    <p>项目没有购买代码签名证书。点「更多信息 → 仍要运行」即可，或右键安装包 → 属性 → 勾选「解除锁定」。经微信、U 盘传过去的文件通常不会触发提示。</p>
-  </details>
-  <details>
-    <summary>收费吗？俱乐部用需要授权吗？</summary>
-    <p>3.6.22 及以前按当时公布的授权使用（3.6.22 是最后一个免费版本）。3.7.0 起改为按队买断：<b>¥149 / 队，一次付费、永久使用</b>，后续 3.x 更新免费提供（不承诺更新频率）；不提供免费授权或试用。未授权时只读：已有数据照常看、照常导出。购买页在软件里（官网不提供支付入口）：未授权时点「购买授权」，填队名、核对金额和备注、扫码付款，然后加作者微信发付款截图和订单信息；付款备注忘了写也不影响，按截图和订单核对，不要重复付款；收到 `.kpllic` 后在工作台顶部「导入授权」导入。详见 <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">授权说明</a>。</p>
+    <p>项目没有使用代码签名证书。点「更多信息 → 仍要运行」即可，或右键安装包 → 属性 → 勾选「解除锁定」。</p>
   </details>
 </div>
     </div>
@@ -294,8 +246,8 @@
       </div>
       <ol class="guide-fails">
         <li><b>01</b><div><strong>「装完没反应」</strong><p>服务在后台启动，浏览器会自动打开；没弹就手动访问 <code>127.0.0.1:8766</code>。</p></div></li>
-        <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有购买代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
-        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>不会。安装器只换程序文件，<code>data/</code> 不在覆盖范围；旧英雄标签会自动搬进 <code>data/facts</code>。双击安装，目录选旧版即可，不需要先备份或复制 <code>data/</code>。</p></div></li>
+        <li><b>02</b><div><strong>「提示未知发布者」</strong><p>没有使用代码签名证书。点「更多信息 → 仍要运行」，或右键安装包 → 属性 → 解除锁定。</p></div></li>
+        <li><b>03</b><div><strong>「更新会不会丢数据」</strong><p>不会。安装器只换程序文件，<code>data/</code> 不在覆盖范围；不需要手动备份或复制 <code>data/</code>。</p></div></li>
       </ol>
     </div>
   </section>
@@ -327,9 +279,7 @@
         <a href="product.html">四步链路</a>
         <a href="metrics.html">数据口径</a>
         <a href="privacy.html">数据主权</a>
-        <a href="opensource.html">源码归档</a>
         <a href="download.html">下载</a>
-        <a href="changelog.html">更新日志</a>
       </nav>
       <nav class="footer-col" aria-label="帮助">
         <h2>帮助</h2>
@@ -338,29 +288,9 @@
         <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/issues">反馈问题</a>
         <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">仓库首页</a>
       </nav>
-      <nav class="footer-col" aria-label="支持">
-        <h2>支持</h2>
-        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">许可协议</a>
-        <a href="download.html">系统要求</a>
-        <button class="footer-link-btn" type="button" data-copy="1136567445" data-copied="已复制群号">QQ 群 1136567445</button>
-      </nav>
-    </div>
-    <div class="footer-gh">
-      <div class="footer-gh-main">
-        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=d167f59efd" alt="Rainfun 的头像" width="64" height="64">
-        <div>
-          <p class="footer-gh-kicker"><b>Rainfun</b> · 独立开发者</p>
-          <p class="footer-gh-title"><a href="opensource.html">闭源发行，历史版本源码见归档</a></p>
-          <p class="footer-gh-repo">gitee.com/Rainfun42/kpl-scrim-lab-app</p>
-        </div>
-      </div>
-      <div class="footer-gh-side">
-        <p class="footer-gh-meta"><span>Python</span><span>★ 1</span><span>最近提交 2026-11-17</span></p>
-        <a class="btn btn--ghost" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">去仓库看看 </a>
-      </div>
     </div>
     <div class="footer-legal">
-      <span>© 2026 雨乐王者赛训数据工具 · AGPL-3.0-or-later</span>
+      <span>© 2026 雨乐王者赛训数据工具</span>
       <span>与游戏开发商及赛事组织方无关联</span>
       <span>截图为合成演示数据</span>
     </div>

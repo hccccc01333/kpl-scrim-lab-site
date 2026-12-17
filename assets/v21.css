@@ -352,6 +352,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--hero-paper);
 }
 
+.page-hero .steps-strip b {
+  color: var(--hero-paper);
+}
+
+.page-hero .steps-strip em {
+  color: rgba(251, 248, 240, 0.64);
+}
+
 /* 数据口径页：标题在左，计算轨迹卡在右 */
 .pg-metrics .page-hero .shell {
   display: grid;

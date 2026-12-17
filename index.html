@@ -28,7 +28,7 @@
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "inLanguage": "zh-CN",
-  "softwareVersion": "3.6.22",
+  "softwareVersion": "3.7.0",
   "screenshot": "https://hccccc01333.github.io/kpl-scrim-lab-site/assets/img/v3-hero.png"
 }
 </script>
@@ -36,16 +36,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a16'/%3E%3Crect x='6' y='13' width='5' height='12' rx='1.5' fill='%239dc4b7'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23c9553a'/%3E%3Crect x='21' y='16' width='5' height='9' rx='1.5' fill='%239dc4b7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/noto-sans-sc-light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/v3-hero-core.webp?v=d167f59efd" as="image">
-<link rel="stylesheet" href="assets/style.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v6.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v14.css?v=d167f59efd">
-<link rel="stylesheet" href="assets/v21.css?v=d167f59efd">
+<link rel="preload" href="assets/img/v3-hero-core.webp?v=1f76bb513b" as="image">
+<link rel="stylesheet" href="assets/style.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v6.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v14.css?v=1f76bb513b">
+<link rel="stylesheet" href="assets/v21.css?v=1f76bb513b">
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/site.js?v=d167f59efd" defer></script>
-<link rel="alternate" type="application/rss+xml" title="雨乐王者赛训数据工具 · 更新日志" href="feed.xml">
+<script src="assets/site.js?v=1f76bb513b" defer></script>
 </head>
-<body class="home" data-version="v3.6.22" data-release="2026-12-16">
+<body class="home" data-version="v3.7.0" data-release="2026-12-17">
 
 <a class="skip" href="#main">跳到主要内容</a>
 
@@ -65,10 +64,8 @@
       <a href="product.html">产品</a>
       <a href="metrics.html">数据口径</a>
       <a href="privacy.html">数据主权</a>
-      <a href="opensource.html">源码归档</a>
       <a href="download.html">下载</a>
       <a href="guide.html">安装说明</a>
-      <a href="changelog.html">更新日志</a>
     </nav>
     <div class="topbar-cta">
       <a class="btn btn--primary" href="download.html">下载 Windows 版</a>
@@ -93,10 +90,8 @@
       <a href="product.html">产品<span>02</span></a>
       <a href="metrics.html">数据口径<span>03</span></a>
       <a href="privacy.html">数据主权<span>04</span></a>
-      <a href="opensource.html">源码归档<span>04</span></a>
       <a href="download.html">下载<span>05</span></a>
-      <a href="guide.html">安装说明<span>07</span></a>
-      <a href="changelog.html">更新日志<span>08</span></a>
+      <a href="guide.html">安装说明<span>06</span></a>
     </nav>
     <div>
       <a class="btn btn--primary btn--block" href="download.html">下载 Windows 版</a>
@@ -135,7 +130,7 @@
         <span class="v9-fact-no">03</span>
         <div><b>每个数字有出处</b><p>胜率、经济差、时长都能点开看来源。</p></div>
       </div>
-      <p class="v9-hero-meta">v3.6.22　2026-12-16　Windows 10 / 11　内置运行时</p>
+      <p class="v9-hero-meta">v3.7.0　2026-12-17　Windows 10 / 11　内置运行时</p>
     </aside>
   </div>
 </section>
@@ -190,11 +185,11 @@
         </details>
         <details>
           <summary>更新会不会覆盖比赛记录？<span aria-hidden="true">+</span></summary>
-          <p>不会。安装器只换程序文件，<code>data</code>、<code>.env</code>、营地授权、<code>update_config.json</code> 都不在覆盖范围；3.6.2 的旧英雄标签会自动搬进 <code>data/facts</code>。双击安装，目录选旧版即可。</p>
+          <p>不会。安装和更新只替换程序文件，<code>data</code>、规则和配置都会保留。</p>
         </details>
         <details>
           <summary>需要先装 Python 吗？<span aria-hidden="true">+</span></summary>
-          <p>不用。安装包内置<span class="nb">运行时</span>与核心依赖，双击就能跑；OCR 不内置，需要时双击「安装OCR组件」补装。只有跑历史版本源码才需要 Python 3.11 / 3.12。</p>
+          <p>不用。安装包已内置<span class="nb">运行时</span>与核心依赖，下载后双击就能用。</p>
         </details>
       </div>
       <p class="v5-more">更多问题见 <a href="guide.html#faq">安装说明</a></p>
@@ -243,9 +238,7 @@
         <a href="product.html">四步链路</a>
         <a href="metrics.html">数据口径</a>
         <a href="privacy.html">数据主权</a>
-        <a href="opensource.html">源码归档</a>
         <a href="download.html">下载</a>
-        <a href="changelog.html">更新日志</a>
       </nav>
       <nav class="footer-col" aria-label="帮助">
         <h2>帮助</h2>
@@ -254,41 +247,19 @@
         <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/issues">反馈问题</a>
         <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">仓库首页</a>
       </nav>
-      <nav class="footer-col" aria-label="支持">
-        <h2>支持</h2>
-        <a href="https://gitee.com/Rainfun42/kpl-scrim-lab-app/blob/main/LICENSING.md">许可协议</a>
-        <a href="download.html">系统要求</a>
-        <button class="footer-link-btn" type="button" data-copy="1136567445" data-copied="已复制群号">QQ 群 1136567445</button>
-      </nav>
     </div>
     <div class="footer-status">
-      <span class="mono">v3.6.22</span>
+      <span class="mono">v3.7.0</span>
       <span>Windows 10 / 11</span>
       <span>本机运行 · 0 云端依赖</span>
-      <a href="changelog.html">更新日志 </a>
     </div>
-    <div class="footer-gh">
-      <div class="footer-gh-main">
-        <img class="footer-gh-avatar" src="assets/img/avatar-rainfun.webp?v=d167f59efd" alt="Rainfun 的头像" width="64" height="64">
-        <div>
-          <p class="footer-gh-kicker"><b>Rainfun</b> · 独立开发者</p>
-          <p class="footer-gh-title"><a href="opensource.html">闭源发行，历史版本源码见归档</a></p>
-          <p class="footer-gh-repo">gitee.com/Rainfun42/kpl-scrim-lab-app</p>
-        </div>
-      </div>
-      <div class="footer-gh-side">
-        <p class="footer-gh-meta"><span>Python</span><span>★ 1</span><span>最近提交 2026-11-17</span></p>
-        <a class="btn btn--ghost" href="https://gitee.com/Rainfun42/kpl-scrim-lab-app">去仓库看看 </a>
-      </div>
-    </div>
-    
   </div>
 </footer>
 
 <dialog class="welcome" id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-note">
   <div class="welcome-inner">
     <div class="welcome-top">
-      <p class="welcome-ver"><span class="mono">v3.6.22</span><span>2026-12-16</span></p>
+      <p class="welcome-ver"><span class="mono">v3.7.0</span><span>2026-12-17</span></p>
       <button class="welcome-close" type="button" data-welcome-close aria-label="关闭说明">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -302,7 +273,7 @@
     <p class="welcome-note" id="welcome-note">每个版本只提示一次。</p>
     <div class="welcome-actions">
       <form method="dialog"><button class="btn btn--primary" value="ok" autofocus>开始使用</button></form>
-      <a class="btn btn--ghost" href="changelog.html">看这一版改了什么</a>
+      <a class="btn btn--ghost" href="download.html">下载 Windows 版</a>
     </div>
   </div>
 </dialog>
