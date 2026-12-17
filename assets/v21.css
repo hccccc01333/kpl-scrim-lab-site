@@ -1484,3 +1484,19 @@ html {
   transform: none;
   translate: 0 -3px;
 }
+
+/* 小屏上交互演示过窄会难以阅读：保留功能要点与下载，隐藏嵌入式工作台。 */
+@media (max-width: 760px) {
+  .v5-demo {
+    display: none;
+  }
+
+  .v5-actions .v5-textlink[href="#demo"] {
+    display: none;
+  }
+
+  .v5-h1 {
+    font-size: clamp(1.95rem, 8.4vw, 2.35rem);
+    line-height: 1.16;
+  }
+}
