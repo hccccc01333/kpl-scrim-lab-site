@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>王者荣耀赛训工具 · 本地赛训复盘与数据分析</title>
+  <meta name="description" content="王者荣耀赛训工具 3.8.0，本地运行的训练赛截图 OCR、复盘与数据分析工具。永久买断 599 元/台，一机一码。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1714'/%3E%3Cpath d='M16 44V29M28 44V20M40 44V34M52 44V15' stroke='%2383dec0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --ink:#08110f; --ink-2:#0e1b17; --panel:#12261f; --line:#29483d;
+      --paper:#f4f0e5; --paper-2:#ece6d7; --text:#14221d; --muted:#697970;
+      --mint:#7bd6b7; --jade:#2c8b6e; --copper:#c68a5c; --white:#f4f5ef;
+      --maxw:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--ink); color:var(--white);
+      font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+      line-height:1.75; -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit}
+    .wrap{width:min(var(--maxw),calc(100% - 40px)); margin-inline:auto}
+    .serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+    .eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--mint); font-weight:700}
+    .quiet{color:#9fb3a8}
+    /* header */
+    header{
+      position:sticky; top:0; z-index:10; background:rgba(8,17,15,.88);
+      border-bottom:1px solid rgba(123,214,183,.14); backdrop-filter:blur(14px);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; height:70px}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:700; letter-spacing:.04em}
+    .mark{display:flex; align-items:flex-end; gap:4px; height:26px}
+    .mark i{display:block; width:5px; border-radius:6px; background:var(--mint)}
+    .mark i:nth-child(1){height:13px; opacity:.55}
+    .mark i:nth-child(2){height:26px}
+    .mark i:nth-child(3){height:18px; opacity:.75}
+    .mark i:nth-child(4){height:23px; opacity:.9}
+    nav.links{display:flex; align-items:center; gap:24px; font-size:14px; color:#c1d2c8}
+    nav.links a{text-decoration:none; transition:color .2s}
+    nav.links a:hover{color:var(--mint)}
+    .nav-cta{border:1px solid rgba(123,214,183,.45); color:var(--mint); padding:8px 16px; border-radius:999px; text-decoration:none; font-size:13px; font-weight:600}
+    /* hero */
+    .hero{
+      position:relative; overflow:hidden; padding:86px 0 72px;
+      background:
+        radial-gradient(900px 500px at 82% 10%, rgba(44,139,110,.33), transparent 65%),
+        radial-gradient(700px 520px at -8% 82%, rgba(198,138,92,.13), transparent 65%),
+        linear-gradient(180deg,#08110f 0%,#0b1714 100%);
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.28;
+      background-image:linear-gradient(rgba(123,214,183,.12) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(123,214,183,.12) 1px,transparent 1px);
+      background-size:64px 64px; mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 90%);
+    }
+    .hero .wrap{position:relative; z-index:1}
+    .hero-grid{display:grid; grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr); gap:56px; align-items:center}
+    .hero h1{font-size:clamp(40px,4.8vw,62px); line-height:1.16; margin:20px 0 18px; letter-spacing:.01em; font-weight:800; white-space:nowrap}
+    .hero .lead{font-size:18px; color:#c2d3c9; max-width:38em; margin:0 0 30px}
+    .hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 30px}
+    .pill{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:#bcd0c4; border:1px solid rgba(123,214,183,.2); background:rgba(18,38,31,.65); border-radius:999px; padding:6px 12px}
+    .pill::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--mint); opacity:.8}
+    .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+    .btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border-radius:10px; text-decoration:none; font-weight:700; font-size:14px; transition:transform .18s,background .18s,color .18s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--mint); color:#08110f}
+    .btn.ghost{border:1px solid rgba(244,245,239,.27); color:var(--white); background:rgba(255,255,255,.025)}
+    .btn.copper{background:var(--copper); color:#20150d}
+    .price-inline{font-weight:800; font-size:22px; letter-spacing:.01em; margin-left:2px}
+    .small-note{font-size:12.5px; color:#849b8d; margin-top:14px}
+    .hero-visual{position:relative}
+    .glow{position:absolute; inset:6% 0 auto 8%; height:75%; background:rgba(68,192,151,.2); filter:blur(80px); border-radius:50%}
+    .shot{position:relative; background:#0e1b17; border:1px solid rgba(123,214,183,.25); border-radius:18px; padding:10px; box-shadow:0 28px 80px rgba(0,0,0,.38)}
+    .shot img{display:block; width:100%; height:auto; border-radius:11px}
+    .caption{display:flex; justify-content:space-between; gap:12px; font-size:11.5px; color:#82998c; padding:10px 4px 1px}
+    /* paper sections */
+    .paper{background:var(--paper); color:var(--text)}
+    .paper .quiet{color:#66756d}
+    section.pad{padding:88px 0}
+    .section-head{max-width:720px; margin-bottom:36px}
+    .section-head h2{font-size:clamp(28px,4vw,44px); line-height:1.25; margin:12px 0 14px; font-weight:800}
+    .section-head p{margin:0; color:#586961; font-size:16px}
+    .features{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+    .feature{background:#fbf9f2; border:1px solid #ded7c8; border-radius:14px; padding:24px 22px; min-height:170px}
+    .feature .num{font-family:"Manrope",ui-monospace,monospace; font-size:12px; color:#8c795f; letter-spacing:.14em}
+    .feature h3{font-size:19px; margin:18px 0 8px}
+    .feature p{margin:0; color:#63736b; font-size:13.5px; line-height:1.7}
+    /* pricing */
+    .pricing{background:linear-gradient(180deg,#f4f0e5,#ebe5d6)}
+    .price-grid{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
+    .price-card{background:#08110f; color:var(--white); border-radius:20px; padding:34px; position:relative; overflow:hidden}
+    .price-card::after{content:""; position:absolute; width:240px; height:240px; right:-90px; top:-120px; background:rgba(123,214,183,.18); border-radius:50%; filter:blur(30px)}
+    .price-card .eyebrow{color:var(--mint)}
+    .price{font-size:74px; line-height:1; font-weight:800; letter-spacing:-.03em; margin:12px 0 8px}
+    .price small{font-size:16px; font-weight:500; color:#a9bcb1; margin-left:8px; letter-spacing:0}
+    .price-card h3{font-size:17px; margin:0; color:#dfeadf; font-weight:600}
+    .price-card .desc{color:#acbeb4; font-size:14px; margin:18px 0 22px}
+    .price-card .btn{width:100%}
+    .price-card .small-note{text-align:center; margin:10px 0 0}
+    .included{list-style:none; margin:0; padding:0}
+    .included li{padding:12px 0; border-bottom:1px solid #cfc5b3; display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:14px}
+    .included li::before{content:"✓"; color:var(--jade); font-weight:800; grid-column:1}
+    .included li.no::before{content:"—"; color:#b08c70}
+    .included li span{grid-column:2}
+    .included li small{display:block; color:#6a7971; margin-top:3px; font-size:12px; line-height:1.5}
+    .terms{font-size:13px; color:#596a61; border-left:2px solid var(--jade); padding:4px 0 4px 16px; margin:22px 0 0}
+    /* steps */
+    .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px}
+    .step{background:#0f211b; border:1px solid var(--line); border-radius:12px; padding:20px 18px}
+    .step b{display:block; font-size:18px; color:var(--mint); margin-bottom:8px; font-family:"Manrope",monospace}
+    .step h3{font-size:17px; margin:0 0 7px}
+    .step p{font-size:13px; color:#98ada1; margin:0}
+    .download{background:var(--ink-2); border:1px solid var(--line); border-radius:16px; padding:28px; margin-top:34px}
+    .download h3{margin:0 0 8px; font-size:22px}
+    .download p{color:#a7bbaf; font-size:14px; margin:0 0 18px}
+    .download .actions .btn.primary{background:var(--mint)}
+    .download .actions .btn.ghost{border-color:rgba(244,245,239,.25)}
+    .download .gitee-note{font-size:12.5px; color:#859b8e; margin:14px 0 0}
+    /* faq */
+    .faq{display:grid; gap:14px}
+    details{background:#fbf9f2; border:1px solid #ded7c8; border-radius:12px; padding:16px 20px}
+    summary{cursor:pointer; font-weight:700; font-size:15px; list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+"; float:right; color:#6f8c7c; font-weight:600}
+    details[open] summary::after{content:"−"}
+    details p{color:#63736b; font-size:14px; margin:10px 0 0}
+    /* footer */
+    footer{background:#07100e; border-top:1px solid rgba(123,214,183,.14); padding:34px 0 40px; color:#81988a; font-size:12.5px}
+    .footer-grid{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+    footer a{color:#b7c9bf; text-decoration:none; border-bottom:1px solid rgba(183,201,191,.28)}
+    footer a:hover{color:var(--mint)}
+    .disclaimer{margin-top:12px; max-width:760px; color:#64796d}
+    @media (max-width:900px){
+      .hero-grid,.price-grid{grid-template-columns:1fr}
+      .hero-grid{gap:38px}
+      .features,.steps{grid-template-columns:1fr 1fr}
+      nav.links{gap:14px; font-size:12.5px}
+      .hero{padding-top:56px}
+    }
+    @media (max-width:620px){
+      .wrap{width:min(100% - 28px,var(--maxw))}
+      .nav{height:62px}
+      nav.links{display:none}
+      .features,.steps{grid-template-columns:1fr}
+      section.pad{padding:60px 0}
+      .price{font-size:60px}
+      .hero h1{font-size:36px}
+      .hero .lead{font-size:16px}
+      .caption{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="王者荣耀赛训工具首页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>赛训数据</span>
+      </a>
+      <nav class="links" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#pricing">价格</a>
+        <a href="#download">下载安装</a>
+        <a href="#faq">问答</a>
+      </nav>
+      <a class="nav-cta" href="https://m.tb.cn/h.jBetzYQ?tk=3GZN6pYpgwO" target="_blank" rel="noopener">闲鱼购买 · ¥599</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Windows 本地工具 · 3.8.0</div>
+          <h1 class="serif">王者荣耀赛训工具</h1>
+          <p class="lead">把训练赛截图、录屏、表格和营地链接，收进同一条能复核、能复盘、能追问的证据链。</p>
+          <div class="meta">
+            <span class="pill">本地运行，数据留在本机</span>
+            <span class="pill">单台电脑 · 一机一码</span>
+            <span class="pill">永久使用购买时版本</span>
+          </div>
+          <div class="actions">
+            <a class="btn copper" href="https://m.tb.cn/h.jBetzYQ?tk=3GZN6pYpgwO" target="_blank" rel="noopener">闲鱼下单 · <span class="price-inline">¥599</span></a>
+            <a class="btn ghost" href="#download">查看下载与安装</a>
+          </div>
+          <p class="small-note">3.8.0 当前版本买断。付款后提交本机申请码，人工签发授权。</p>
+        </div>
+        <div class="hero-visual">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="shot">
+            <img src="assets/overview.png" width="1600" height="1000" alt="王者荣耀赛训工具 3.8.0 赛训总览界面，演示数据">
+            <div class="caption"><span>3.8.0 工作台 · 赛训总览</span><span>界面示意 · 数据为演示数据</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper pad" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#3c7f6a">WHAT IT DOES</div>
+          <h2 class="serif">不是再做一个数据后台，<br>是把赛后那一段手工活接起来。</h2>
+          <p>截图 OCR 入库、逐项核对、来源留痕、单局与大场复盘、BP 和选手/英雄情报——数据不出本机，流程留在同一张工作台。</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="num">01 / CAPTURE</div>
+            <h3>采集与入库</h3>
+            <p>比赛截图 OCR、录屏、营地面板与表格导入，逐项核对后进入本地数据库。</p>
+          </article>
+          <article class="feature">
+            <div class="num">02 / REVIEW</div>
+            <h3>单局与大场复盘</h3>
+            <p>从战况、经济、团战到掉点和关键过程，保留证据与来源，而不是只给一个结论。</p>
+          </article>
+          <article class="feature">
+            <div class="num">03 / INTEL</div>
+            <h3>选手、英雄与 BP</h3>
+            <p>本队与对手的选手、英雄池、BP 工作台、阵容与克制关系，赛前准备和赛后复盘共用一套口径。</p>
+          </article>
+          <article class="feature">
+            <div class="num">04 / LOCAL</div>
+            <h3>本地与离线</h3>
+            <p>一台 Windows 电脑运行，训练赛数据保存在本机；授权离线校验，不做心跳、不联网也能干活。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper pricing pad" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#3c7f6a">PRICING</div>
+          <h2 class="serif">一次买断，价格就写在这里。</h2>
+          <p>买的是当前 3.8.0 版本的永久使用授权，不是订阅，也不是后续开发外包。</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="eyebrow">永久授权 · 单机</div>
+            <div class="price">¥599<small>/ 台</small></div>
+            <h3>3.8.0 当前版本买断</h3>
+            <p class="desc">绑定 1 台 Windows 电脑，一机一码；换电脑或重装系统需重新申请。授权校验不联网，赛训数据默认保存在本机。</p>
+            <a class="btn copper" href="https://m.tb.cn/h.jBetzYQ?tk=3GZN6pYpgwO" target="_blank" rel="noopener">去闲鱼下单</a>
+            <p class="small-note">当前通过作者指定的闲鱼渠道人工发证。</p>
+          </div>
+          <div>
+            <ul class="included">
+              <li><span><strong>购买时版本的完整功能</strong><small>采集入库、单局、大场、跨场分析、选手、英雄、BP 工作台等。</small></span></li>
+              <li><span><strong>离线永久授权</strong><small>绑定本机申请码，不联网校验、不做心跳。</small></span></li>
+              <li><span><strong>当前版本缺陷反馈</strong><small>当前版本中影响基本使用的明确 bug 可以反馈，作者视情况处理，不承诺修复时限。</small></span></li>
+              <li class="no"><span><strong>不包含后续新版本、新功能、定制开发和适配</strong><small>新需求必须另行报价，确认付款后再排期。</small></span></li>
+              <li class="no"><span><strong>不包含持续维护、培训、驻场和固定响应承诺</strong></span></li>
+            </ul>
+            <p class="terms">注意：授权的是当前 3.8.0 版本本身，不是未来的无限改需求服务。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad" id="download">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">INSTALL</div>
+          <h2 class="serif">官网下载，安装到自己的电脑。</h2>
+          <p>安装包只从下面两个官方发布仓库获取。</p>
+        </div>
+        <div class="download">
+          <h3>下载 3.8.0</h3>
+          <p>Windows 10 / 11。运行安装包后，桌面快捷方式会打开独立客户端窗口；赛训数据保存在安装目录的 <code>data/</code> 中，升级不会覆盖。</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/hccccc01333/wzry-scrim-tool/releases/latest" target="_blank" rel="noopener">GitHub Releases（完整文件）</a>
+            <a class="btn ghost" href="https://gitee.com/Rainfun42/wzry-scrim-tool/releases" target="_blank" rel="noopener">Gitee Releases</a>
+            <a class="btn ghost" href="https://github.com/hccccc01333/wzry-scrim-tool/issues" target="_blank" rel="noopener">问题反馈</a>
+          </div>
+          <p class="gitee-note">Gitee 单附件上限 100MB：安装包与完整包会拆成 <code>.001</code> / <code>.002</code> 两片，请下载两片和同目录的合并脚本，放在同一目录后双击合并。GitHub 里是完整文件，无需合并。</p>
+        </div>
+        <div class="steps">
+          <article class="step"><b>01</b><h3>下载 3.8.0</h3><p>从上方 Releases 或购买后获取安装包。</p></article>
+          <article class="step"><b>02</b><h3>打开导入授权</h3><p>在软件「导入授权」页复制本机申请码。</p></article>
+          <article class="step"><b>03</b><h3>发给作者</h3><p>付款后把队名和本机申请码发到购买渠道。</p></article>
+          <article class="step"><b>04</b><h3>导入并启用</h3><p>收到授权串或 <code>.kpllic</code> 后粘贴/导入即可。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper pad" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#3c7f6a">FAQ</div>
+          <h2 class="serif">买之前，先把边界说清楚。</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>599 是永久买断吗？以后还要续费吗？</summary>
+            <p>是。¥599 / 台，一次付费，对购买时的 3.8.0 版本永久有效；不需要续费、不会到期。后续新版本和新增功能不属于本次买断，作者不承诺免费更新。</p>
+          </details>
+          <details>
+            <summary>能帮我加功能、改界面或者持续修 bug 吗？</summary>
+            <p>当前版本的明确缺陷可以反馈，作者视情况处理，不承诺修复时限。新增功能、规则/交互变更、专项适配都属于新需求，必须另行报价并在确认付款后再排期。</p>
+          </details>
+          <details>
+            <summary>学生和高校战队有免费版本吗？</summary>
+            <p>有，但只限旧的免费版/开源版。学生或高校战队凭学生证、在读证明或学校战队证明，在闲鱼联系作者申请旧免费版（3.6.22 及以前）；审核后仅限学习/校内训练使用，不公开分发、不提供技术支持或更新。现行 3.8.0 不提供学生免费授权或教育折扣。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#d7e7dd">赛训数据 · 王者荣耀赛训工具</strong><br>
+          Windows 本地版 · 3.8.0 · 买断 ¥599/台
+        </div>
+        <div>
+          <a href="https://github.com/hccccc01333/wzry-scrim-tool" target="_blank" rel="noopener">GitHub 发布仓库</a>
+          &nbsp;·&nbsp;
+          <a href="https://gitee.com/Rainfun42/wzry-scrim-tool" target="_blank" rel="noopener">Gitee 镜像</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/hccccc01333/wzry-scrim-tool/blob/main/LICENSING.md" target="_blank" rel="noopener">授权说明</a>
+        </div>
+      </div>
+      <p class="disclaimer">本项目是训练赛分析工具，与腾讯、王者荣耀、KPL 联盟及任何赛事组织方无隶属或合作关系；不代表官方评级或认可。界面截图为演示数据。当前版本闭源商业软件，按购买时版本买断授权。</p>
+      <p class="disclaimer">© 2026 赛训数据。王者荣耀赛训工具 3.8.0。</p>
+    </div>
+  </footer>
+</body>
+</html>
